@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Pocket App Kit</title>
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="grocery-budget/icon-180.png">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#16181d;--muted:#5d6470;--line:#e3e6eb;--soft:#eef1f4;--accent:#2f5bd3;--ok:#1b6e3c;--ok-bg:#e3f4ea;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#191c22;--ink:#eef0f3;--muted:#a2a9b4;--line:#2a2f37;--soft:#22262d;--accent:#9db6ff;--ok:#5fd394;--ok-bg:#12301f;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 20px) 16px calc(env(safe-area-inset-bottom) + 32px)}
+h1{font-size:28px;line-height:1.15;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:21px;margin:28px 0 12px}
+.sub{color:var(--muted);margin:0 0 18px}
+.app{display:flex;align-items:center;gap:14px;min-height:88px;padding:12px 14px;margin:0 0 12px;background:var(--card);border:1px solid var(--line);border-radius:18px;color:inherit;text-decoration:none;box-shadow:0 1px 2px rgba(16,24,40,.06),0 2px 8px rgba(16,24,40,.06)}
+.app:active{transform:scale(.99)}
+.app:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.app img{flex:none;width:64px;height:64px;border-radius:15px}
+.app span{flex:1;min-width:0}
+.app b{display:block;font-size:20px;line-height:1.2}
+.app i{display:block;font-style:normal;color:var(--muted);font-size:15px;line-height:1.3;margin-top:3px}
+.app em{flex:none;font-style:normal;font-size:30px;line-height:1;color:var(--muted)}
+.step{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:0 0 10px}
+.step .n{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center}
+.step b{font-size:19px;display:block;line-height:1.25}
+.step p{margin:3px 0 0;color:var(--muted);font-size:16px}
+.step svg{width:1.25em;height:1.25em;vertical-align:-.25em}
+.note{color:var(--muted);font-size:15px;margin:14px 2px 0}
+#off{display:none;background:var(--ok-bg);color:var(--ok);border-radius:12px;padding:10px 14px;font-weight:600;font-size:15px;margin:0 0 16px}
+html[data-offline="ready"] #off{display:block}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Pocket App Kit</h1>
+  <p class="sub">Tap an app to open it. Then put it on your phone in 3 steps (below).</p>
+  <div id="off" role="status">&#10003; Saved on this device. The apps open with no internet.</div>
+  <nav aria-label="The 5 apps">
+<a class="app" href="grocery-budget/"><img src="grocery-budget/icon-180.png" alt="" width="64" height="64"><span><b>Grocery Budget</b><i>Set your budget, add items as you shop, and it warns you before you go over.</i></span><em aria-hidden="true">&rsaquo;</em></a>
+<a class="app" href="what-should-i-cook/"><img src="what-should-i-cook/icon-180.png" alt="" width="64" height="64"><span><b>What Should I Cook?</b><i>Tap what you have, get simple recipes you can make now.</i></span><em aria-hidden="true">&rsaquo;</em></a>
+<a class="app" href="gift-matchmaker/"><img src="gift-matchmaker/icon-180.png" alt="" width="64" height="64"><span><b>Gift Matchmaker</b><i>Four quick questions, five gift ideas.</i></span><em aria-hidden="true">&rsaquo;</em></a>
+<a class="app" href="packing-list/"><img src="packing-list/icon-180.png" alt="" width="64" height="64"><span><b>Packing List</b><i>Trip type, days and weather in, a checklist out.</i></span><em aria-hidden="true">&rsaquo;</em></a>
+<a class="app" href="bill-splitter/"><img src="bill-splitter/icon-180.png" alt="" width="64" height="64"><span><b>Bill Splitter</b><i>Who had what, plus tax and tip, split to the cent.</i></span><em aria-hidden="true">&rsaquo;</em></a>
+  </nav>
+
+  <h2>Put an app on your phone</h2>
+  <div id="ios">
+    <div class="step"><div class="n">1</div><div><b>Tap an app above</b><p>It opens in Safari.</p></div></div>
+    <div class="step"><div class="n">2</div><div><b>Tap Share <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 7.5L12 3l4.5 4.5M6 11H5v9h14v-9h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></b><p>The square with the arrow, at the bottom of Safari.</p></div></div>
+    <div class="step"><div class="n">3</div><div><b>Tap Add to Home Screen</b><p>Then tap Add. The app now has its own icon.</p></div></div>
+  </div>
+  <div id="android" class="hide">
+    <div class="step"><div class="n">1</div><div><b>Tap an app above</b><p>It opens in Chrome.</p></div></div>
+    <div class="step"><div class="n">2</div><div><b>Tap the &#8942; menu</b><p>The three dots, at the top of Chrome.</p></div></div>
+    <div class="step"><div class="n">3</div><div><b>Tap Add to Home screen</b><p>It may say Install app. Then tap Add or Install.</p></div></div>
+  </div>
+  <p class="note" id="other">On Android? Use Chrome: tap the &#8942; menu, then Add to Home screen.</p>
+  <p class="note">Do the 3 steps once for each app you want. Your lists and budgets are saved on your phone only. Nothing is sent anywhere.</p>
+  <p class="note">Pocket App Kit #1, version 1.2. Personal use only.</p>
+</div>
+<script>
+(function(){
+  var ua=navigator.userAgent||'';
+  if(/Android/.test(ua)){document.getElementById('android').className='';document.getElementById('ios').className='hide';document.getElementById('other').textContent='On iPhone? Use Safari: tap Share, then Add to Home Screen.'}
+  if('serviceWorker' in navigator){
+    window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+    try{navigator.serviceWorker.ready.then(function(){document.documentElement.setAttribute('data-offline','ready')})}catch(e){}
+  }
+})();
+</script>
+</body>
+</html>
