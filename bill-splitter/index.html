@@ -236,7 +236,7 @@ html:root[data-look="garage"][data-alt]{--bg:#eceef1;--card:#ffffff;--ink:#1b1d2
     <div><h1>Bill Splitter</h1><div class="sub" id="sub">Fair to the cent</div></div>
     <button class="themebtn" id="themeBtn"></button>
   </header>
-  <div class="seg" id="mode" style="margin-bottom:12px"><button data-v="items">Who had what</button><button data-v="even">Split evenly</button></div>
+  <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px"><div class="seg" id="mode" style="flex:1;margin:0"><button data-v="items">Who had what</button><button data-v="even">Split evenly</button></div><button class="ghost small" id="clearAll" style="min-height:44px;white-space:nowrap" aria-label="Clear the whole form">Clear</button></div>
 
   <details class="card picks" id="infoCard">
     <summary><span>About this bill<small>optional</small><span id="infoSum"></span></span></summary>
@@ -423,7 +423,7 @@ function initTheme(){
 }
 // ---- Legal: Terms, Privacy, Do Not Sell. The link version has real pages; the single-file apps show the same text in a sheet. ----
 const LEGAL=null;
-const KITVER='1.4.1';
+const KITVER='1.4.2';
 // Help page: mailto buttons get the app, version and phone details filled in (nothing is sent until the person presses send)
 function fillHelp(root){
   const from=(new URLSearchParams(location.search).get('from'))||(typeof APP!=='undefined'&&APP!=='legal'&&APP!=='kit'?APP:'')||'unknown';
@@ -603,6 +603,10 @@ $('#preTax').onchange=()=>{st.preTax=$('#preTax').checked;save();render()};
 $('#cur').onchange=()=>{st.cur=$('#cur').value;save();render()};
 $('#copy').onclick=()=>{const c=compute();if(!c.n||!c.total){toast('Nothing to copy yet');return}
   copyText(billText()).then(ok=>toast(ok?'Copied. Paste it in your group chat.':'Could not copy on this phone'))};
+// v1.4.2: one tap clears the whole form (people back to just Me), with Undo instead of a pop-up
+$('#clearAll').onclick=()=>{const old=JSON.parse(JSON.stringify(st));const keep={cur:st.cur,tip:st.tip,tipCustom:st.tipCustom,preTax:st.preTax,taxMode:st.taxMode,mode:st.mode};
+  Object.assign(st,fresh(),keep);['taxIn','evenIn','iName','iPrice','pIn','place','occasion','bizNote'].forEach(id=>{const e=$('#'+id);if(e)e.value=''});$('#biz').checked=false;$('#infoCard').open=false;newWho=null;newQty=1;$('#iQty').value=1;save();render();window.scrollTo({top:0,behavior:'smooth'});
+  toast('Form cleared','Undo',()=>{Object.assign(st,old);$('#taxIn').value=st.tax;$('#evenIn').value=st.even;['place','occasion','bizNote'].forEach(id=>$('#'+id).value=st[id]||'');$('#biz').checked=!!st.biz;save();render()})};
 $('#reset').onclick=()=>{if(!confirm('Start a new bill? People stay. Items, tax, place and occasion are cleared.'))return;st.items=[];st.tax='';st.even='';$('#taxIn').value='';$('#evenIn').value='';st.place=st.occasion=st.bizNote='';st.biz=false;['place','occasion','bizNote'].forEach(id=>$('#'+id).value='');$('#infoCard').open=false;newQty=1;$('#iQty').value=1;save();render();toast('New bill')};
 initTheme();render();
 </script>
