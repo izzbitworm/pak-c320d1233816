@@ -423,7 +423,7 @@ function initTheme(){
 }
 // ---- Legal: Terms, Privacy, Do Not Sell. The link version has real pages; the single-file apps show the same text in a sheet. ----
 const LEGAL=null;
-const KITVER='1.4';
+const KITVER='1.4.1';
 // Help page: mailto buttons get the app, version and phone details filled in (nothing is sent until the person presses send)
 function fillHelp(root){
   const from=(new URLSearchParams(location.search).get('from'))||(typeof APP!=='undefined'&&APP!=='legal'&&APP!=='kit'?APP:'')||'unknown';
@@ -483,24 +483,30 @@ function apportion(total,weights){const W=weights.reduce((a,b)=>a+b,0);if(!W||!t
 // v1.3.1: an item typed but not yet added still counts, so totals show right away
 function draftItems(){const its=st.items.slice();const pr=parseMoney($('#iPrice').value);
   if(!isNaN(pr)&&pr>0&&st.people.length)its.push({id:'draft',name:($('#iName').value.trim()||'Item '+(st.items.length+1)),price:pr,qty:newQty,who:newWho?newWho.slice():[]});return its}
+function taxOn(food){if(st.taxMode==='pct')return Math.round(food*num(st.tax)/100);const a=parseMoney(st.tax);return isNaN(a)?0:a}
 function compute(){
   const P=st.people;const n=P.length;const sub=P.map(()=>0),mine=P.map(()=>[]);
   let subtotal=0;
-  if(st.mode==='even'){const t=parseMoney(st.even);subtotal=isNaN(t)?0:t;apportion(subtotal,P.map(()=>1)).forEach((v,i)=>sub[i]=v)}
+  let evenFood=0,fromItems=false;
+  if(st.mode==='even'){let t=parseMoney(st.even);
+    // v1.4.1: no total typed? use the items already entered (food + tax), so switching tabs never shows $0
+    if(isNaN(t)){const its=draftItems();if(its.length){fromItems=true;evenFood=its.reduce((a,it)=>a+line(it),0);const tx=taxOn(evenFood);t=evenFood+tx}else t=0}
+    subtotal=t;apportion(subtotal,P.map(()=>1)).forEach((v,i)=>sub[i]=v)}
   else draftItems().forEach(it=>{const idx=P.map((p,i)=>it.who.includes(p.id)?i:-1).filter(i=>i>=0);const use=idx.length?idx:P.map((_,i)=>i);
     const parts=apportion(line(it),use.map(()=>1));use.forEach((pi,k)=>{sub[pi]+=parts[k];mine[pi].push({name:it.name,qty:qOf(it),amt:parts[k],n:use.length})});subtotal+=line(it)});
-  let tax=0;if(st.mode==='items'){if(st.taxMode==='pct')tax=Math.round(subtotal*num(st.tax)/100);else{const a=parseMoney(st.tax);tax=isNaN(a)?0:a}}
+  let tax=0;if(st.mode==='items')tax=taxOn(subtotal);
   const tipPct=st.tip==='c'?num(st.tipCustom):st.tip;
-  const tipBase=st.mode==='even'||st.preTax?subtotal:subtotal+tax;
+  const tipBase=st.mode==='even'?(fromItems&&st.preTax?evenFood:subtotal):(st.preTax?subtotal:subtotal+tax);
   const tip=Math.round(tipBase*tipPct/100);
   const taxP=apportion(tax,sub),tipP=apportion(tip,sub);
-  return{P,sub,mine,taxP,tipP,subtotal,tax,tip,tipPct,total:subtotal+tax+tip,n};
+  return{P,sub,mine,taxP,tipP,subtotal,tax,tip,tipPct,total:subtotal+tax+tip,n,fromItems};
 }
 function render(){
   $$('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.mode));
   $('#itemsCard').classList.toggle('hide',st.mode!=='items');$('#evenCard').classList.toggle('hide',st.mode!=='even');
   $('#taxRow').classList.toggle('hide',st.mode!=='items');$('#preTaxRow').classList.toggle('hide',st.mode!=='items');
   $('#pN').textContent=st.people.length;
+  {const c0=compute();$('#evenIn').placeholder=c0.fromItems?'From your items: '+fmt(c0.subtotal)+' (food + tax). Type to change':'Total on the bill, before tip'}
   const pb=$('#people');pb.innerHTML='';
   if(!st.people.length)pb.innerHTML='<span class="small muted">Add everyone at the table.</span>';
   st.people.forEach(p=>{const c=document.createElement('span');c.className='pchip';c.innerHTML='<button class="nm" type="button" aria-label="Rename '+esc(p.name)+'">'+esc(p.name)+'</button><button type="button" aria-label="Remove '+esc(p.name)+'">&times;</button>';
