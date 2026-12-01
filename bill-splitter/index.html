@@ -440,11 +440,14 @@ const fmt=c=>{const neg=c<0;c=Math.abs(Math.round(c));return (neg?'-':'')+st.cur
 function apportion(total,weights){const W=weights.reduce((a,b)=>a+b,0);if(!W||!total)return weights.map(()=>0);
   const raw=weights.map(w=>total*w/W),fl=raw.map(Math.floor);let r=total-fl.reduce((a,b)=>a+b,0);
   raw.map((x,i)=>[x-fl[i],i]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).forEach(([,i])=>{if(r>0){fl[i]++;r--}});return fl}
+// v1.3.1: an item typed but not yet added still counts, so totals show right away
+function draftItems(){const its=st.items.slice();const pr=parseMoney($('#iPrice').value);
+  if(!isNaN(pr)&&pr>0&&st.people.length)its.push({id:'draft',name:($('#iName').value.trim()||'Item '+(st.items.length+1)),price:pr,qty:newQty,who:newWho?newWho.slice():[]});return its}
 function compute(){
   const P=st.people;const n=P.length;const sub=P.map(()=>0),mine=P.map(()=>[]);
   let subtotal=0;
   if(st.mode==='even'){const t=parseMoney(st.even);subtotal=isNaN(t)?0:t;apportion(subtotal,P.map(()=>1)).forEach((v,i)=>sub[i]=v)}
-  else st.items.forEach(it=>{const idx=P.map((p,i)=>it.who.includes(p.id)?i:-1).filter(i=>i>=0);const use=idx.length?idx:P.map((_,i)=>i);
+  else draftItems().forEach(it=>{const idx=P.map((p,i)=>it.who.includes(p.id)?i:-1).filter(i=>i>=0);const use=idx.length?idx:P.map((_,i)=>i);
     const parts=apportion(line(it),use.map(()=>1));use.forEach((pi,k)=>{sub[pi]+=parts[k];mine[pi].push({name:it.name,qty:qOf(it),amt:parts[k],n:use.length})});subtotal+=line(it)});
   let tax=0;if(st.mode==='items'){if(st.taxMode==='pct')tax=Math.round(subtotal*num(st.tax)/100);else{const a=parseMoney(st.tax);tax=isNaN(a)?0:a}}
   const tipPct=st.tip==='c'?num(st.tipCustom):st.tip;
@@ -511,10 +514,11 @@ $('#pForm').onsubmit=e=>{e.preventDefault();const v=$('#pIn').value.trim();if(!v
 $('#iForm').onsubmit=e=>{e.preventDefault();const name=$('#iName').value.trim()||'Item '+(st.items.length+1);const price=parseMoney($('#iPrice').value);
   if(isNaN(price)||price<=0){toast('Add the price');$('#iPrice').focus();return}if(!st.people.length){toast('Add people first');return}
   st.items.push({id:uid(),name,price,qty:newQty,who:newWho?newWho.slice():[]});$('#iName').value='';$('#iPrice').value='';newWho=null;newQty=1;$('#iQty').value=1;save();render();$('#iName').focus()};
-const setNewQty=(n,typing)=>{newQty=Math.min(QMAX,Math.max(1,n));if(!typing)$('#iQty').value=newQty};
+const setNewQty=(n,typing)=>{newQty=Math.min(QMAX,Math.max(1,n));if(!typing)$('#iQty').value=newQty;render()};
 holdRepeat($('#iQMinus'),()=>{if(newQty<=1)return false;setNewQty(newQty-1)});
 holdRepeat($('#iQPlus'),()=>{if(newQty>=QMAX)return false;setNewQty(newQty+1)});
 numField($('#iQty'),{min:1,max:QMAX,get:()=>newQty,set:setNewQty});
+['iName','iPrice','iQty'].forEach(id=>$('#'+id).addEventListener('input',()=>render()));
 [['place','place'],['occasion','occasion'],['bizNote','bizNote']].forEach(([id,k])=>{$('#'+id).value=st[k]||'';$('#'+id).oninput=()=>{st[k]=$('#'+id).value.slice(0,120);save();$('#infoSum').textContent=[st.place,st.occasion,st.biz?'Business expense':''].filter(Boolean).join(' · ')};
   $('#'+id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#'+id).blur()}})});
 $('#biz').onchange=()=>{st.biz=$('#biz').checked;save();render();if(st.biz)$('#bizNote').focus()};
