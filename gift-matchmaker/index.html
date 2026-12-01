@@ -157,6 +157,33 @@ html[data-look][data-alt][data-theme="dark"] body::before{filter:brightness(.82)
 .legal a{color:var(--accent-strong)}
 .legal .upd{color:var(--muted);font-size:calc(13px*var(--fs))}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.shop{display:inline-flex;align-items:center;margin-top:8px;min-height:36px;padding:0 12px;border-radius:999px;font-size:calc(13px*var(--fs));font-weight:700;text-decoration:none;white-space:nowrap;color:var(--accent-strong);background:var(--accent-soft)}
+.shop:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tools{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.tools b{font-size:calc(13px*var(--fs));color:var(--muted);font-weight:600}
+.tools .shop{margin:6px 6px 0 0}
+.item .shop{margin:0 0 0 auto;min-height:32px;padding:0 10px;font-size:calc(12.5px*var(--fs))}
+.item .q+.shop{margin-left:8px}
+
+.mailbtns{display:grid;gap:10px;margin:14px 0}
+.mailbtn{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:56px;padding:10px 16px;border-radius:14px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:calc(16px*var(--fs));text-decoration:none}
+.mailbtn small{font-weight:400;font-size:calc(12.5px*var(--fs));opacity:.9}
+.legal a.mailbtn{color:var(--accent-ink)}
+.mailbtn:focus-visible{outline:3px solid var(--accent-strong);outline-offset:2px}
+.mailaddr{font-size:calc(17px*var(--fs));user-select:all;-webkit-user-select:all}
+
+.faq details{border-top:1px solid var(--line);padding:0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;padding:6px 0}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:calc(22px*var(--fs));font-weight:400;color:var(--muted);flex:none}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:0 0 12px}
+
+.whatsnew{margin:0 0 12px;padding:12px 16px}
+.whatsnew ul{margin:6px 0 8px;padding-left:1.2em;font-size:calc(14.5px*var(--fs))}
+.whatsnew a{color:var(--accent-strong);font-weight:600;font-size:calc(14.5px*var(--fs))}
 html:root[data-look="christmas"],.sw[data-look="christmas"]{--bg:#fbf6ee;--card:#ffffff;--ink:#1c2b22;--muted:#55625a;--line:#e7dccb;--soft:#f2eadb;--warn:#8a5a00;--warn-bg:#fff3d6;--danger:#b42318;--danger-bg:#fde8e6;--ok:#1b6e3c;--ok-bg:#e3f4ea;--shadow:0 1px 2px rgba(16,24,40,.06),0 2px 8px rgba(16,24,40,.06);--accent:#b3261e;--accent-ink:#ffffff;--accent-soft:#e1f0e4;--accent-strong:#1a6637;--accent-on-ink:#ffb4ab;--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='132' viewBox='0 0 132 132'%3E%3Cpath transform='translate(28 34)' d='M0 -18L9 -6H5L13 5H7L16 17H-16L-7 5H-13L-5 -6H-9Z' fill='%23d9ead9'/%3E%3Crect x='25' y='51' width='6' height='6' fill='%23d9ead9'/%3E%3Cpath transform='translate(96 26) scale(1)' d='M0 -9L2.6 -3.2L9 -2.8L4 1.4L5.6 7.6L0 4.2L-5.6 7.6L-4 1.4L-9 -2.8L-2.6 -3.2Z' fill='%23efe3c4'/%3E%3Cpath transform='translate(64 76) scale(0.8)' d='M0 -9L2.6 -3.2L9 -2.8L4 1.4L5.6 7.6L0 4.2L-5.6 7.6L-4 1.4L-9 -2.8L-2.6 -3.2Z' fill='%23f6d8d3'/%3E%3Cpath transform='translate(104 100)' d='M0 -18L9 -6H5L13 5H7L16 17H-16L-7 5H-13L-5 -6H-9Z' fill='%23d9ead9'/%3E%3Crect x='101' y='117' width='6' height='6' fill='%23d9ead9'/%3E%3Cpath transform='translate(24 108) scale(0.7)' d='M0 -9L2.6 -3.2L9 -2.8L4 1.4L5.6 7.6L0 4.2L-5.6 7.6L-4 1.4L-9 -2.8L-2.6 -3.2Z' fill='%23efe3c4'/%3E%3Ccircle cx='60' cy='22' r='2.5' fill='%23f6d8d3'/%3E%3Ccircle cx='118' cy='62' r='2.5' fill='%23f6d8d3'/%3E%3Ccircle cx='12' cy='68' r='2.5' fill='%23d9ead9'/%3E%3C/svg%3E");--deco-size:132px 132px;--band:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='375' height='104' viewBox='0 0 375 104'%3E%3Crect width='375' height='104' fill='%230e4a29'/%3E%3Crect width='375' height='30' fill='%230a3a20'/%3E%3Ccircle cx='22' cy='44' r='1.6' fill='%23fff' opacity='.75'/%3E%3Ccircle cx='104' cy='40' r='1.4' fill='%23fff' opacity='.75'/%3E%3Ccircle cx='140' cy='66' r='1.8' fill='%23fff' opacity='.75'/%3E%3Ccircle cx='176' cy='38' r='1.4' fill='%23fff' opacity='.75'/%3E%3Ccircle cx='226' cy='62' r='1.6' fill='%23fff' opacity='.75'/%3E%3Ccircle cx='282' cy='40' r='1.8' fill='%23fff' opacity='.75'/%3E%3Ccircle cx='352' cy='52' r='1.5' fill='%23fff' opacity='.75'/%3E%3Ccircle cx='300' cy='70' r='1.3' fill='%23fff' opacity='.75'/%3E%3Ccircle cx='12' cy='70' r='1.4' fill='%23fff' opacity='.75'/%3E%3Ccircle cx='236' cy='34' r='1.2' fill='%23fff' opacity='.75'/%3E%3Cpath d='M0 9q31.25 16 62.5 0t62.5 0t62.5 0t62.5 0t62.5 0t62.5 0' fill='none' stroke='%23041c10' stroke-width='2'/%3E%3Crect x='13.8' y='13.4' width='3.6' height='4' fill='%23041c10'/%3E%3Cellipse cx='15.6' cy='22.4' rx='4.2' ry='6' fill='%23ff4d40'/%3E%3Cellipse cx='14.3' cy='20.4' rx='1.1' ry='2' fill='%23fff' opacity='.7'/%3E%3Crect x='45.1' y='13.4' width='3.6' height='4' fill='%23041c10'/%3E%3Cellipse cx='46.9' cy='22.4' rx='4.2' ry='6' fill='%23ffd24d'/%3E%3Cellipse cx='45.6' cy='20.4' rx='1.1' ry='2' fill='%23fff' opacity='.7'/%3E%3Crect x='76.3' y='13.4' width='3.6' height='4' fill='%23041c10'/%3E%3Cellipse cx='78.1' cy='22.4' rx='4.2' ry='6' fill='%23ffffff'/%3E%3Cellipse cx='76.8' cy='20.4' rx='1.1' ry='2' fill='%23fff' opacity='.7'/%3E%3Crect x='107.5' y='13.4' width='3.6' height='4' fill='%23041c10'/%3E%3Cellipse cx='109.3' cy='22.4' rx='4.2' ry='6' fill='%237fd0ff'/%3E%3Cellipse cx='108.0' cy='20.4' rx='1.1' ry='2' fill='%23fff' opacity='.7'/%3E%3Crect x='138.8' y='13.4' width='3.6' height='4' fill='%23041c10'/%3E%3Cellipse cx='140.6' cy='22.4' rx='4.2' ry='6' fill='%23ff4d40'/%3E%3Cellipse cx='139.3' cy='20.4' rx='1.1' ry='2' fill='%23fff' opacity='.7'/%3E%3Crect x='170.0' y='13.4' width='3.6' height='4' fill='%23041c10'/%3E%3Cellipse cx='171.8' cy='22.4' rx='4.2' ry='6' fill='%23ffd24d'/%3E%3Cellipse cx='170.5' cy='20.4' rx='1.1' ry='2' fill='%23fff' opacity='.7'/%3E%3Crect x='201.3' y='13.4' width='3.6' height='4' fill='%23041c10'/%3E%3Cellipse cx='203.1' cy='22.4' rx='4.2' ry='6' fill='%23ffffff'/%3E%3Cellipse cx='201.8' cy='20.4' rx='1.1' ry='2' fill='%23fff' opacity='.7'/%3E%3Crect x='232.5' y='13.4' width='3.6' height='4' fill='%23041c10'/%3E%3Cellipse cx='234.3' cy='22.4' rx='4.2' ry='6' fill='%237fd0ff'/%3E%3Cellipse cx='233.0' cy='20.4' rx='1.1' ry='2' fill='%23fff' opacity='.7'/%3E%3Crect x='263.8' y='13.4' width='3.6' height='4' fill='%23041c10'/%3E%3Cellipse cx='265.6' cy='22.4' rx='4.2' ry='6' fill='%23ff4d40'/%3E%3Cellipse cx='264.3' cy='20.4' rx='1.1' ry='2' fill='%23fff' opacity='.7'/%3E%3Crect x='295.1' y='13.4' width='3.6' height='4' fill='%23041c10'/%3E%3Cellipse cx='296.9' cy='22.4' rx='4.2' ry='6' fill='%23ffd24d'/%3E%3Cellipse cx='295.6' cy='20.4' rx='1.1' ry='2' fill='%23fff' opacity='.7'/%3E%3Crect x='326.3' y='13.4' width='3.6' height='4' fill='%23041c10'/%3E%3Cellipse cx='328.1' cy='22.4' rx='4.2' ry='6' fill='%23ffffff'/%3E%3Cellipse cx='326.8' cy='20.4' rx='1.1' ry='2' fill='%23fff' opacity='.7'/%3E%3Crect x='357.6' y='13.4' width='3.6' height='4' fill='%23041c10'/%3E%3Cellipse cx='359.4' cy='22.4' rx='4.2' ry='6' fill='%237fd0ff'/%3E%3Cellipse cx='358.1' cy='20.4' rx='1.1' ry='2' fill='%23fff' opacity='.7'/%3E%3Cpath d='M140 17V36' stroke='%23ffd24d' stroke-width='1.4'/%3E%3Crect x='137' y='36' width='6' height='5' rx='1' fill='%23ffd24d'/%3E%3Ccircle cx='140' cy='52' r='12' fill='%23e3342b'/%3E%3Cpath d='M129.5 52q10.5 5 21 0' fill='none' stroke='%23ffd24d' stroke-width='2.4'/%3E%3Ccircle cx='135.8' cy='47.2' r='2.6' fill='%23fff' opacity='.8'/%3E%3Cpath d='M203 17V30' stroke='%23ffd24d' stroke-width='1.4'/%3E%3Crect x='200' y='30' width='6' height='5' rx='1' fill='%23ffd24d'/%3E%3Ccircle cx='203' cy='43' r='9' fill='%23ffd24d'/%3E%3Cpath d='M195.5 43q7.5 5 15 0' fill='none' stroke='%23e3342b' stroke-width='2.4'/%3E%3Ccircle cx='199.8' cy='39.4' r='2.0' fill='%23fff' opacity='.8'/%3E%3Cpath d='M250 17V40' stroke='%23ffd24d' stroke-width='1.4'/%3E%3Crect x='247' y='40' width='6' height='5' rx='1' fill='%23ffd24d'/%3E%3Ccircle cx='250' cy='55' r='11' fill='%23e3342b'/%3E%3Cpath d='M240.5 55q9.5 5 19 0' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3Ccircle cx='246.2' cy='50.6' r='2.4' fill='%23fff' opacity='.8'/%3E%3Cpath d='M0 90q47 -12 94 -2t94 0t94 -2t93 4V104H0Z' fill='%23fff'/%3E%3Cg transform='translate(54 62)'%3E%3Crect x='-4' y='30' width='8' height='8' fill='%236b4226'/%3E%3Cpath d='M0 -34L17 -10H-17Z' fill='%2335b266'/%3E%3Cpath d='M0 -20L23 8H-23Z' fill='%232fa35a'/%3E%3Cpath d='M0 -4L30 32H-30Z' fill='%2327914f'/%3E%3Cpath d='M-17 -10q6 5 11 0q6 5 12 0q6 5 11 0L17 -10Z' fill='%23fff' opacity='.9'/%3E%3Cpath d='M-23 8q8 6 15 0q8 6 16 0q8 6 15 0Z' fill='%23fff' opacity='.9'/%3E%3Cpath transform='translate(0 -36) scale(0.95)' d='M0 -9L2.6 -3.2L9 -2.8L4 1.4L5.6 7.6L0 4.2L-5.6 7.6L-4 1.4L-9 -2.8L-2.6 -3.2Z' fill='%23ffd24d'/%3E%3Ccircle cx='-6' cy='-4' r='3' fill='%23ff4d40'/%3E%3Ccircle cx='8' cy='0' r='3' fill='%23ffd24d'/%3E%3Ccircle cx='-12' cy='20' r='3' fill='%23ffd24d'/%3E%3Ccircle cx='2' cy='16' r='3' fill='%23ff4d40'/%3E%3Ccircle cx='15' cy='24' r='3' fill='%23fff'/%3E%3Ccircle cx='-2' cy='-18' r='3' fill='%23fff'/%3E%3C/g%3E%3Cg transform='translate(322 68.6) scale(0.78)'%3E%3Crect x='-4' y='30' width='8' height='8' fill='%236b4226'/%3E%3Cpath d='M0 -34L17 -10H-17Z' fill='%2335b266'/%3E%3Cpath d='M0 -20L23 8H-23Z' fill='%232fa35a'/%3E%3Cpath d='M0 -4L30 32H-30Z' fill='%2327914f'/%3E%3Cpath d='M-17 -10q6 5 11 0q6 5 12 0q6 5 11 0L17 -10Z' fill='%23fff' opacity='.9'/%3E%3Cpath d='M-23 8q8 6 15 0q8 6 16 0q8 6 15 0Z' fill='%23fff' opacity='.9'/%3E%3Cpath transform='translate(0 -36) scale(0.95)' d='M0 -9L2.6 -3.2L9 -2.8L4 1.4L5.6 7.6L0 4.2L-5.6 7.6L-4 1.4L-9 -2.8L-2.6 -3.2Z' fill='%23ffd24d'/%3E%3Ccircle cx='-6' cy='-4' r='3' fill='%23ff4d40'/%3E%3Ccircle cx='8' cy='0' r='3' fill='%23ffd24d'/%3E%3Ccircle cx='-12' cy='20' r='3' fill='%23ffd24d'/%3E%3Ccircle cx='2' cy='16' r='3' fill='%23ff4d40'/%3E%3Ccircle cx='15' cy='24' r='3' fill='%23fff'/%3E%3Ccircle cx='-2' cy='-18' r='3' fill='%23fff'/%3E%3C/g%3E%3Cg transform='translate(96 70)'%3E%3Crect x='-12' y='0' width='24' height='20' rx='2' fill='%23e3342b'/%3E%3Crect x='-14' y='-5' width='28' height='7' rx='2' fill='%23f0473d'/%3E%3Crect x='-2.5' y='-5' width='5' height='25' fill='%23ffd24d'/%3E%3Cpath d='M0 -5c-3 -9 -13 -7 -9 -2c2 2 9 2 9 2zM0 -5c3 -9 13 -7 9 -2c-2 2 -9 2 -9 2z' fill='%23ffd24d'/%3E%3C/g%3E%3Cg transform='translate(187 92)'%3E%3Cpath d='M0 0C3 -7 7 -3 10 -8C13 -3 18 -6 22 0C18 6 13 3 10 8C7 3 3 7 0 0Z' fill='%231b8a44' transform='rotate(-24)'/%3E%3Cpath d='M0 0C3 -7 7 -3 10 -8C13 -3 18 -6 22 0C18 6 13 3 10 8C7 3 3 7 0 0Z' fill='%23157538' transform='rotate(204)'/%3E%3Ccircle cx='-2' cy='-3' r='3.6' fill='%23e3342b'/%3E%3Ccircle cx='3' cy='2' r='3.6' fill='%23c9241c'/%3E%3Ccircle cx='-4' cy='4' r='3.2' fill='%23e3342b'/%3E%3C/g%3E%3Cg transform='translate(276 94) scale(0.85)'%3E%3Cpath d='M0 0C3 -7 7 -3 10 -8C13 -3 18 -6 22 0C18 6 13 3 10 8C7 3 3 7 0 0Z' fill='%231b8a44' transform='rotate(-24)'/%3E%3Cpath d='M0 0C3 -7 7 -3 10 -8C13 -3 18 -6 22 0C18 6 13 3 10 8C7 3 3 7 0 0Z' fill='%23157538' transform='rotate(204)'/%3E%3Ccircle cx='-2' cy='-3' r='3.6' fill='%23e3342b'/%3E%3Ccircle cx='3' cy='2' r='3.6' fill='%23c9241c'/%3E%3Ccircle cx='-4' cy='4' r='3.2' fill='%23e3342b'/%3E%3C/g%3E%3C/svg%3E");--band-h:104px;--bar:#0a3a20;color-scheme:light}
 html:root[data-look="christmas"][data-alt]{--bg:#0f1a14;--card:#17251c;--ink:#f1f5ef;--muted:#a9b8ad;--line:#2a3d30;--soft:#1f3226;--warn:#f0b54a;--warn-bg:#33270f;--danger:#ff8a8a;--danger-bg:#3a1717;--ok:#5fd394;--ok-bg:#12301f;--shadow:none;--accent:#ff6b5e;--accent-ink:#2a0503;--accent-soft:#1d3f2a;--accent-strong:#8fe0a8;--accent-on-ink:#a3241c;--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='132' viewBox='0 0 132 132'%3E%3Cpath transform='translate(28 34)' d='M0 -18L9 -6H5L13 5H7L16 17H-16L-7 5H-13L-5 -6H-9Z' fill='%2316281d'/%3E%3Crect x='25' y='51' width='6' height='6' fill='%2316281d'/%3E%3Cpath transform='translate(96 26) scale(1)' d='M0 -9L2.6 -3.2L9 -2.8L4 1.4L5.6 7.6L0 4.2L-5.6 7.6L-4 1.4L-9 -2.8L-2.6 -3.2Z' fill='%232a2616'/%3E%3Cpath transform='translate(64 76) scale(0.8)' d='M0 -9L2.6 -3.2L9 -2.8L4 1.4L5.6 7.6L0 4.2L-5.6 7.6L-4 1.4L-9 -2.8L-2.6 -3.2Z' fill='%232a1a18'/%3E%3Cpath transform='translate(104 100)' d='M0 -18L9 -6H5L13 5H7L16 17H-16L-7 5H-13L-5 -6H-9Z' fill='%2316281d'/%3E%3Crect x='101' y='117' width='6' height='6' fill='%2316281d'/%3E%3Cpath transform='translate(24 108) scale(0.7)' d='M0 -9L2.6 -3.2L9 -2.8L4 1.4L5.6 7.6L0 4.2L-5.6 7.6L-4 1.4L-9 -2.8L-2.6 -3.2Z' fill='%232a2616'/%3E%3Ccircle cx='60' cy='22' r='2.5' fill='%232a1a18'/%3E%3Ccircle cx='118' cy='62' r='2.5' fill='%232a1a18'/%3E%3Ccircle cx='12' cy='68' r='2.5' fill='%2316281d'/%3E%3C/svg%3E");--deco-size:132px 132px;color-scheme:dark}
 html:root[data-look="winter"],.sw[data-look="winter"]{--bg:#eaf2f9;--card:#ffffff;--ink:#14263a;--muted:#4c5e72;--line:#d3e0ec;--soft:#e1ecf6;--warn:#8a5a00;--warn-bg:#fff3d6;--danger:#b42318;--danger-bg:#fde8e6;--ok:#1b6e3c;--ok-bg:#e3f4ea;--shadow:0 1px 2px rgba(16,24,40,.06),0 2px 8px rgba(16,24,40,.06);--accent:#1d69ac;--accent-ink:#ffffff;--accent-soft:#dbeaf8;--accent-strong:#165388;--accent-on-ink:#a9d4ff;--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg transform='translate(26 28)' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' fill='none'%3E%3Cpath transform='rotate(0)' d='M0 0V-13M0 -7.2l-3.9 -3.9M0 -7.2l3.9 -3.9'/%3E%3Cpath transform='rotate(60)' d='M0 0V-13M0 -7.2l-3.9 -3.9M0 -7.2l3.9 -3.9'/%3E%3Cpath transform='rotate(120)' d='M0 0V-13M0 -7.2l-3.9 -3.9M0 -7.2l3.9 -3.9'/%3E%3Cpath transform='rotate(180)' d='M0 0V-13M0 -7.2l-3.9 -3.9M0 -7.2l3.9 -3.9'/%3E%3Cpath transform='rotate(240)' d='M0 0V-13M0 -7.2l-3.9 -3.9M0 -7.2l3.9 -3.9'/%3E%3Cpath transform='rotate(300)' d='M0 0V-13M0 -7.2l-3.9 -3.9M0 -7.2l3.9 -3.9'/%3E%3C/g%3E%3Cg transform='translate(88 70)' stroke='%23d2e3f1' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath transform='rotate(0)' d='M0 0V-17M0 -9.4l-5.1 -5.1M0 -9.4l5.1 -5.1'/%3E%3Cpath transform='rotate(60)' d='M0 0V-17M0 -9.4l-5.1 -5.1M0 -9.4l5.1 -5.1'/%3E%3Cpath transform='rotate(120)' d='M0 0V-17M0 -9.4l-5.1 -5.1M0 -9.4l5.1 -5.1'/%3E%3Cpath transform='rotate(180)' d='M0 0V-17M0 -9.4l-5.1 -5.1M0 -9.4l5.1 -5.1'/%3E%3Cpath transform='rotate(240)' d='M0 0V-17M0 -9.4l-5.1 -5.1M0 -9.4l5.1 -5.1'/%3E%3Cpath transform='rotate(300)' d='M0 0V-17M0 -9.4l-5.1 -5.1M0 -9.4l5.1 -5.1'/%3E%3C/g%3E%3Cg transform='translate(36 96)' stroke='%23d2e3f1' stroke-width='1.4' stroke-linecap='round' fill='none'%3E%3Cpath transform='rotate(0)' d='M0 0V-9M0 -5.0l-2.7 -2.7M0 -5.0l2.7 -2.7'/%3E%3Cpath transform='rotate(60)' d='M0 0V-9M0 -5.0l-2.7 -2.7M0 -5.0l2.7 -2.7'/%3E%3Cpath transform='rotate(120)' d='M0 0V-9M0 -5.0l-2.7 -2.7M0 -5.0l2.7 -2.7'/%3E%3Cpath transform='rotate(180)' d='M0 0V-9M0 -5.0l-2.7 -2.7M0 -5.0l2.7 -2.7'/%3E%3Cpath transform='rotate(240)' d='M0 0V-9M0 -5.0l-2.7 -2.7M0 -5.0l2.7 -2.7'/%3E%3Cpath transform='rotate(300)' d='M0 0V-9M0 -5.0l-2.7 -2.7M0 -5.0l2.7 -2.7'/%3E%3C/g%3E%3Cg transform='translate(98 18)' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath transform='rotate(0)' d='M0 0V-7M0 -3.9l-2.1 -2.1M0 -3.9l2.1 -2.1'/%3E%3Cpath transform='rotate(60)' d='M0 0V-7M0 -3.9l-2.1 -2.1M0 -3.9l2.1 -2.1'/%3E%3Cpath transform='rotate(120)' d='M0 0V-7M0 -3.9l-2.1 -2.1M0 -3.9l2.1 -2.1'/%3E%3Cpath transform='rotate(180)' d='M0 0V-7M0 -3.9l-2.1 -2.1M0 -3.9l2.1 -2.1'/%3E%3Cpath transform='rotate(240)' d='M0 0V-7M0 -3.9l-2.1 -2.1M0 -3.9l2.1 -2.1'/%3E%3Cpath transform='rotate(300)' d='M0 0V-7M0 -3.9l-2.1 -2.1M0 -3.9l2.1 -2.1'/%3E%3C/g%3E%3Ccircle cx='62' cy='40' r='2.2' fill='%23ffffff'/%3E%3Ccircle cx='12' cy='62' r='1.8' fill='%23ffffff'/%3E%3Ccircle cx='70' cy='108' r='2.2' fill='%23ffffff'/%3E%3C/svg%3E");--deco-size:120px 120px;--band:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='375' height='104' viewBox='0 0 375 104'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%231f66ad'/%3E%3Cstop offset='1' stop-color='%238fc3ec'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='375' height='104' fill='url(%23a)'/%3E%3Cg transform='translate(52 38) scale(2.4)' stroke='%23fff' stroke-width='1.1' stroke-linecap='round' fill='none'%3E%3Cpath transform='rotate(0)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3Cpath transform='rotate(60)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3Cpath transform='rotate(120)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3Cpath transform='rotate(180)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3Cpath transform='rotate(240)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3Cpath transform='rotate(300)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3C/g%3E%3Cg transform='translate(187 30) scale(1.7)' stroke='%23fff' stroke-width='1.3' stroke-linecap='round' fill='none'%3E%3Cpath transform='rotate(0)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3Cpath transform='rotate(60)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3Cpath transform='rotate(120)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3Cpath transform='rotate(180)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3Cpath transform='rotate(240)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3Cpath transform='rotate(300)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3C/g%3E%3Cg transform='translate(312 40) scale(2.1)' stroke='%23fff' stroke-width='1.1' stroke-linecap='round' fill='none'%3E%3Cpath transform='rotate(0)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3Cpath transform='rotate(60)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3Cpath transform='rotate(120)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3Cpath transform='rotate(180)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3Cpath transform='rotate(240)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3Cpath transform='rotate(300)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3C/g%3E%3Cg transform='translate(118 20) scale(0.9)' stroke='%23dcedfb' stroke-width='1.8' stroke-linecap='round' fill='none'%3E%3Cpath transform='rotate(0)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3Cpath transform='rotate(60)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3Cpath transform='rotate(120)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3Cpath transform='rotate(180)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3Cpath transform='rotate(240)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3Cpath transform='rotate(300)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3C/g%3E%3Cg transform='translate(286 60) scale(0.9)' stroke='%23dcedfb' stroke-width='1.8' stroke-linecap='round' fill='none'%3E%3Cpath transform='rotate(0)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3Cpath transform='rotate(60)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3Cpath transform='rotate(120)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3Cpath transform='rotate(180)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3Cpath transform='rotate(240)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3Cpath transform='rotate(300)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3C/g%3E%3Cg transform='translate(356 14) scale(0.7)' stroke='%23dcedfb' stroke-width='2' stroke-linecap='round' fill='none'%3E%3Cpath transform='rotate(0)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3Cpath transform='rotate(60)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3Cpath transform='rotate(120)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3Cpath transform='rotate(180)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3Cpath transform='rotate(240)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3Cpath transform='rotate(300)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3C/g%3E%3Cg transform='translate(16 14) scale(0.7)' stroke='%23dcedfb' stroke-width='2' stroke-linecap='round' fill='none'%3E%3Cpath transform='rotate(0)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3Cpath transform='rotate(60)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3Cpath transform='rotate(120)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3Cpath transform='rotate(180)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3Cpath transform='rotate(240)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3Cpath transform='rotate(300)' d='M0 0V-10M0 -5l-3 -3M0 -5l3 -3M0 -8l-2 -2M0 -8l2 -2'/%3E%3C/g%3E%3Ccircle cx='92' cy='52' r='2.2' fill='%23fff'/%3E%3Ccircle cx='140' cy='44' r='1.8' fill='%23fff'/%3E%3Ccircle cx='160' cy='14' r='2' fill='%23fff'/%3E%3Ccircle cx='226' cy='22' r='2.2' fill='%23fff'/%3E%3Ccircle cx='270' cy='30' r='1.8' fill='%23fff'/%3E%3Ccircle cx='268' cy='44' r='2' fill='%23fff'/%3E%3Ccircle cx='340' cy='68' r='2.2' fill='%23fff'/%3E%3Ccircle cx='14' cy='60' r='2' fill='%23fff'/%3E%3Ccircle cx='212' cy='60' r='1.8' fill='%23fff'/%3E%3Ccircle cx='100' cy='74' r='1.6' fill='%23fff'/%3E%3Cpath d='M0 84q60 -22 125 -6t125 -2t125 8V104H0Z' fill='%23d6e8f7'/%3E%3Cg transform='translate(136 76)'%3E%3Crect x='-2.5' y='0' width='5' height='7' fill='%233d4f5f'/%3E%3Cpath d='M0 -34L11 -18H-11Z' fill='%231c5a7d'/%3E%3Cpath d='M0 -24L15 -4H-15Z' fill='%231c5a7d'/%3E%3Cpath d='M0 -12L19 2H-19Z' fill='%23174d6c'/%3E%3Cpath d='M0 -34L7 -24q-4 3 -7 0q-3 3 -7 0Z' fill='%23fff'/%3E%3Cpath d='M-11 -10q5 4 11 0q6 4 11 0L0 -24Z' fill='%23fff' opacity='.0'/%3E%3Cpath d='M-10 -11l10 -13l10 13q-5 3 -10 0q-5 3 -10 0Z' fill='%23fff' opacity='.85'/%3E%3C/g%3E%3Cg transform='translate(160 80) scale(0.72)'%3E%3Crect x='-2.5' y='0' width='5' height='7' fill='%233d4f5f'/%3E%3Cpath d='M0 -34L11 -18H-11Z' fill='%231c5a7d'/%3E%3Cpath d='M0 -24L15 -4H-15Z' fill='%231c5a7d'/%3E%3Cpath d='M0 -12L19 2H-19Z' fill='%23174d6c'/%3E%3Cpath d='M0 -34L7 -24q-4 3 -7 0q-3 3 -7 0Z' fill='%23fff'/%3E%3Cpath d='M-11 -10q5 4 11 0q6 4 11 0L0 -24Z' fill='%23fff' opacity='.0'/%3E%3Cpath d='M-10 -11l10 -13l10 13q-5 3 -10 0q-5 3 -10 0Z' fill='%23fff' opacity='.85'/%3E%3C/g%3E%3Cg transform='translate(238 78)'%3E%3Ccircle cx='0' cy='6' r='13' fill='%23fff' stroke='%238db9df' stroke-width='1.2'/%3E%3Ccircle cx='0' cy='-12' r='9' fill='%23fff' stroke='%238db9df' stroke-width='1.2'/%3E%3Crect x='-7' y='-27' width='14' height='8' fill='%2314263a'/%3E%3Crect x='-10' y='-20' width='20' height='2.6' rx='1' fill='%2314263a'/%3E%3Ccircle cx='-3' cy='-14' r='1.2' fill='%2314263a'/%3E%3Ccircle cx='3' cy='-14' r='1.2' fill='%2314263a'/%3E%3Cpath d='M0 -11.5l8 1.8l-8 1.4z' fill='%23f08a24'/%3E%3Cpath d='M-8 -5q8 4 16 0v3.5q-8 4 -16 0z' fill='%23d93025'/%3E%3Crect x='4' y='-3' width='4' height='10' rx='1.5' fill='%23d93025'/%3E%3Ccircle cx='0' cy='3' r='1.3' fill='%2314263a'/%3E%3Ccircle cx='0' cy='9' r='1.3' fill='%2314263a'/%3E%3C/g%3E%3Cpath d='M0 95q50 -12 100 -2t90 2t95 -4t90 4V104H0Z' fill='%23fff'/%3E%3C/svg%3E");--band-h:104px;--bar:#1f66ad;color-scheme:light}
@@ -201,9 +228,9 @@ html:root[data-look="garage"][data-alt]{--bg:#eceef1;--card:#ffffff;--ink:#1b1d2
   <section id="quiz" class="card"></section>
   <section id="results" class="hide"></section>
   <section id="favs" class="hide"></section>
-  <details class="card picks" id="picks"><summary><span>Helpful picks<small>optional</small></span></summary><div class="in"><p class="tiny muted" style="margin:0">Things that go well with this app. Each link opens Amazon in a new tab. As an Amazon Associate we earn from qualifying purchases.</p><ul><li><a href="https://www.amazon.com/dp/B07P79HGPG?tag=addedtocartag-20" target="_blank" rel="noopener sponsored nofollow"><span><b>Box of 24 greeting cards</b><i>A card ready for every occasion, with an organizer box</i></span><em>Amazon &#8599;</em></a></li><li><a href="https://www.amazon.com/dp/B082TH9QD6?tag=addedtocartag-20" target="_blank" rel="noopener sponsored nofollow"><span><b>Gift bags in 3 sizes</b><i>Wrap a gift in seconds, no tape needed</i></span><em>Amazon &#8599;</em></a></li></ul></div></details>
-  <p class="foot">The gift ideas have no shop links. Saved on this phone only. Built with Claude.</p>
-  <p class="foot legal"><a data-legal="terms" href="../terms/">Terms of Use</a> &middot; <a data-legal="privacy" href="../privacy/">Privacy Policy</a> &middot; <a data-legal="do-not-sell" href="../do-not-sell/">Do Not Sell or Share My Personal Information</a></p>
+  <details class="card picks" id="picks"><summary><span>Helpful picks<small>optional</small></span></summary><div class="in"><p class="tiny muted" style="margin:0">Things that go well with this app. Each link opens Amazon in a new tab. As an Amazon Associate we earn from qualifying purchases.</p><ul><li><a href="https://www.amazon.com/s?k=gift+wrapping+paper+rolls&tag=addedtocartag-20" target="_blank" rel="noopener sponsored nofollow"><span><b>Gift wrapping paper rolls</b><i>Several designs, enough for the whole year</i></span><em>Amazon &#8599;</em></a></li><li><a href="https://www.amazon.com/s?k=ribbon+and+gift+tags+set&tag=addedtocartag-20" target="_blank" rel="noopener sponsored nofollow"><span><b>Ribbon and gift tags</b><i>The finishing touch: a name tag and a bow</i></span><em>Amazon &#8599;</em></a></li></ul></div></details>
+  <p class="foot">Each idea has an optional Amazon search link. Saved on this phone only. Built with Claude.</p>
+  <p class="foot legal"><a data-legal="help" href="../help/">Help</a> &middot; <a data-legal="terms" href="../terms/">Terms of Use</a> &middot; <a data-legal="privacy" href="../privacy/">Privacy Policy</a> &middot; <a data-legal="do-not-sell" href="../do-not-sell/">Do Not Sell or Share My Personal Information</a></p>
 </div>
 <div id="toast" role="status"></div>
 <script>
@@ -213,6 +240,8 @@ const store={
 };
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const AMZ='https://www.amazon.com/s?k=',AMZTAG='&tag=addedtocartag-20',ASSOC='As an Amazon Associate we earn from qualifying purchases.';
+const amzUrl=q=>AMZ+encodeURIComponent(q).replace(/%20/g,'+')+AMZTAG;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let _toastT;
 function toast(msg,actionLabel,action){
@@ -326,15 +355,26 @@ function initTheme(){
   const again=()=>{if(/look=/.test(location.hash||''))return;_look=null;applyLook()};
   window.addEventListener('storage',e=>{if(!e.key||e.key===LOOK_KEY)again()});
   window.addEventListener('pageshow',e=>{if(e.persisted)again()});
-  initLegal();
+  initLegal();fillHelp(document);tagHelp();
 }
 // ---- Legal: Terms, Privacy, Do Not Sell. The link version has real pages; the single-file apps show the same text in a sheet. ----
 const LEGAL=null;
+const KITVER='1.4';
+// Help page: mailto buttons get the app, version and phone details filled in (nothing is sent until the person presses send)
+function fillHelp(root){
+  const from=(new URLSearchParams(location.search).get('from'))||(typeof APP!=='undefined'&&APP!=='legal'&&APP!=='kit'?APP:'')||'unknown';
+  const E='pilarpocketapps@gmail.com';
+  const M={problem:['Kit help: problem','Pocket App Kit version: '+KITVER+'\nApp: '+from+'\nDevice/browser: '+navigator.userAgent+'\n\nWhat happened:\n'],
+    idea:['Kit idea','My idea:\n'],suggest:['Kit suggestion','The app or feature I would love:\n'],refund:['Kit refund','Please refund my order.\nPayhip order email or number:\n']};
+  $$('a[data-mail]',root).forEach(a=>{const m=M[a.dataset.mail];if(m)a.href='mailto:'+E+'?subject='+encodeURIComponent(m[0])+'&body='+encodeURIComponent(m[1])});
+}
+// footer Help link remembers which app it was opened from
+function tagHelp(){const a=typeof APP!=='undefined'&&APP!=='legal'&&APP!=='kit'?APP:'';if(!a)return;$$('a[data-legal="help"]').forEach(l=>{const h=l.getAttribute('href');if(h&&h.charAt(0)!=='#')l.setAttribute('href',h+'?from='+a)})}
 function initLegal(){
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-legal]');if(!a||(a.getAttribute('href')||'').charAt(0)!=='#')return;
     e.preventDefault();const d=LEGAL&&LEGAL[a.dataset.legal];if(!d)return;
     const p=sheet('legal','<div class="row between"><h2 id="legalT">'+esc(d.title)+'</h2><button type="button" class="primary" data-x id="legalDone">Done</button></div><div class="legal">'+d.html+'</div>');
-    p.classList.remove('hide');p.querySelector('.look-sheet').scrollTop=0;$('#legalDone').focus()});
+    fillHelp(p);p.classList.remove('hide');p.querySelector('.look-sheet').scrollTop=0;$('#legalDone').focus()});
 }
 // ---- Number steppers (v1.3): the number is a field you can type in (number keypad), + and - still work, hold them to repeat ----
 function numField(inp,o){
@@ -365,163 +405,163 @@ const BUDGET=[[1,'Under $25'],[2,'$25 - $50'],[3,'$50 - $100'],[4,'$100+']];
 const INTEREST=[['cook','Cooking'],['coffee','Coffee & tea'],['tech','Tech'],['outdoor','Outdoors'],['fit','Fitness'],['books','Books'],['home','Home & cozy'],['beauty','Self-care'],['games','Games'],['music','Music'],['travel','Travel'],['art','Art & crafts'],['garden','Gardening'],['pets','Pets']];
 const OCC=[['bday','Birthday'],['holiday','Holiday'],['anniv','Anniversary'],['thanks','Thank you'],['grad','Graduation'],['house','Housewarming'],['just','Just because']];
 // name | budget tier | interests | who (a = any adult) | occasions (* = any) | why
-const RAW=`Good chef's knife|3|cook|a|*|A sharp 8-inch knife makes every meal easier.
-Cast iron skillet|2|cook|a|*,house|Lasts for decades and gets better with use.
-Olive oil and vinegar gift set|2|cook|a|*,house,thanks|Pretty bottles, used every day.
-Spice blend sampler|1|cook|at|*|A handful of blends to try new flavours.
-Instant-read meat thermometer|1|cook,tech|a|*|Perfectly cooked meat every time.
-Cookbook of their favourite cuisine|1|cook,books|at|*|Pick the food they love to eat out.
-Pasta-making kit|2|cook|pfsm|*|A fun weekend project for two.
-Hot sauce tasting set|1|cook|at|*|Small bottles from mild to wild.
-Engraved wooden cutting board|2|cook,home|a|*,house,anniv|A name or a special date on it.
-Stand mixer|4|cook|pm|*|The big upgrade for a keen baker.
-Air fryer|3|cook,tech|a|*,house|Quick, crispy food with little oil.
-Kids baking set with apron|1|cook|k|*|Mini tools and an easy recipe card.
-Jar of homemade cookies|1|cook|a|thanks,holiday,just|Bake a batch and fill a nice jar.
-Pour-over coffee set|2|coffee|a|*|Dripper, filters and a bag of good beans.
-Coffee subscription (3 months)|3|coffee|a|*|Fresh beans from a local roaster at the door.
-Insulated travel mug|1|coffee,travel|at|*,thanks|Keeps drinks hot for hours.
-Loose-leaf tea sampler|1|coffee|a|*,thanks|A few teas to find a new favourite.
-Milk frother|1|coffee|a|*|Cafe-style foam at home.
-Espresso machine|4|coffee,tech|pmds|*|For the daily latte drinker.
-Personalised photo mug|1|coffee|a|*,thanks|A photo or an inside joke on a mug.
-Temperature-control smart mug|3|coffee,tech|a|*|Keeps coffee at the perfect warmth.
-Wireless earbuds|3|tech,music,fit|at|*,grad|For the gym, the commute and calls.
-Portable phone charger|1|tech,travel|at|*|Never run out of battery again.
-Smart speaker|2|tech,music,home|at|*|Music, timers and questions by voice.
-Phone tripod with remote|1|tech,art|at|*|Better photos, videos and calls.
-Digital photo frame, pre-loaded|3|tech,home|mgd|*,holiday|Load family photos before you give it.
-Bluetooth item tracker|1|tech,travel|at|*|Find keys, wallet or bags fast.
-E-reader|3|tech,books|at|*,grad|Thousands of books, easy on the eyes.
-Wireless charging stand|1|tech|ac|*|Tidy desk, phone always charged.
-Mechanical keyboard|3|tech,games|tsfp|*|Satisfying to type on, great for gaming.
-Instant camera with film|2|tech,art|tkfs|*|Photos you can hold right away.
-Fitness tracker watch|4|tech,fit|at|*|Steps, sleep and workouts on the wrist.
-Kids coding robot|3|tech,games|k|*|Learn to code by playing.
-Noise-cancelling headphones|4|tech,music,travel|at|*,grad|Peace and quiet on flights and at work.
-Insulated water bottle|1|outdoor,fit|atk|*|Cold all day on hikes or at the gym.
-Travel hammock with straps|2|outdoor,travel|at|*|Set up anywhere in two minutes.
-Rechargeable headlamp|1|outdoor|at|*|Hands-free light for camping and power cuts.
-Waterproof picnic blanket|2|outdoor|a|*,anniv,house|Park days and outdoor concerts.
-Local hiking trail guidebook|1|outdoor,books,travel|a|*|New hikes close to home.
-Compact camping cook set|2|outdoor,cook|a|*|Small pots and a stove for trips.
-National parks annual pass|3|outdoor,travel|a|*|A year of park visits.
-Binoculars|2|outdoor|agk|*|Birds, views and ball games.
-Kids explorer kit|1|outdoor|k|*|Magnifier, compass and a bug box.
-S'mores kit with roasting sticks|1|outdoor,cook|atk|*,just|An instant fun night by the fire.
-Yoga mat and strap|2|fit,beauty|at|*|Good grip for home workouts.
-Resistance band set|1|fit|at|*|A full workout that fits in a drawer.
-Foam roller|1|fit|at|*|Helps sore muscles after a run.
-Massage gun|3|fit,beauty|a|*|Deep muscle relief at home.
-Running belt|1|fit|at|*|Holds phone and keys on runs.
-Class pack at a local gym or studio|3|fit|a|*|A push to try something new.
-Adjustable dumbbells|4|fit|pdsf|*|A home gym in two pieces.
-Weighted jump rope|1|fit|atk|*|Fast cardio anywhere.
-New book by their favourite author|1|books|at|*|Check what they have read first.
-Book subscription box|3|books|a|*|A surprise read every month.
-Clip-on reading light|1|books|atk|*|Read in bed without waking anyone.
-"From the library of" book embosser|2|books|a|*|A personal stamp for their books.
-Bookstore gift card and a treat|1|books|act|thanks,*|Simple and always welcome.
-Picture book bundle|1|books|k|*|Three books at their reading level.
-Journal and a nice pen|1|books,art|at|*,grad|For notes, goals or stories.
-Audiobook membership (3 months)|2|books,travel|a|*|Books for the commute.
-Weighted blanket|3|home,beauty|at|*|Calming and cozy for sleep.
-Scented candle trio|1|home,beauty|a|*,thanks,house|A cozy, safe pick.
-Soft throw blanket|2|home|a|*,holiday|Always gets used.
-Houseplant in a nice pot|1|home,garden|a|*,house,thanks|Easy plants like pothos or snake plant.
-Framed print of a place they love|2|home,travel,art|a|*,house,anniv|Their city, hometown or first-date spot.
-Cozy slippers|1|home|atk|*,holiday|Warm feet all winter.
-Plush bathrobe|2|home,beauty|pmg|*|Soft and warm after a shower.
-Star map of a special night|2|home|p|anniv|The sky on the night you met.
-Doormat with a funny line|1|home|a|house|Makes every guest smile.
-Aroma diffuser with oils|2|home,beauty|a|*|A calm scent for any room.
-Photo book of the year|2|home,art|pmgd|*,holiday,anniv|Your best photos, printed.
-Spa gift set|2|beauty|pmsfg|*|Bath salts, lotion and a face mask.
-Silk pillowcase|2|beauty|pmsf|*|Soft on hair and skin.
-Hand cream trio|1|beauty|a|*,thanks|Small and useful at a desk.
-Spa day voucher|4|beauty|pm|bday,anniv,*|A real day off.
-Mini skincare set|1|beauty|tsf|*|Fun to try.
-Bath bombs|1|beauty|tkf|*|Colourful and fizzy.
-Grooming kit|2|beauty|pd|*|Beard oil, trimmer or a shaving set.
-Heated eye mask|1|beauty,travel|a|*|Relaxes tired eyes.
-Board game for 2-6 players|2|games|at|*,holiday,house|Game nights at home.
-Party card game|1|games|tfs|*|Quick, loud and funny.
-1000-piece jigsaw puzzle|1|games,home|ag|*|A calm project for a rainy day.
-Video game gift card|2|games,tech|tk|*|Lets them pick the game.
-Building brick set|2|games,art|kt|*|Hours of building.
-Retro handheld game console|3|games,tech|tsf|*|Classic games in a pocket.
-Escape room in a box|1|games|at|*|A mystery to solve together.
-Wooden chess set|2|games|adgt|*|Lasts a lifetime.
-Lawn game set (ring toss or cornhole)|2|games,outdoor|a|*,house|Great for barbecues.
-Vinyl record of a favourite album|1|music|at|*|Check they own a record player.
-Record player|3|music,home|at|*|Warm sound and a great look.
-Concert tickets|4|music|at|*,bday,anniv|An experience, not a thing.
-Beginner ukulele|2|music|ktsf|*|Easy to learn with free videos.
-Portable Bluetooth speaker|2|music,outdoor,tech|at|*|Music at the beach or the park.
-Music lessons (3 sessions)|3|music|kt|*|A new skill to start.
-Kids karaoke microphone|1|music|k|*|Sing-along fun.
-Packing cubes|1|travel|at|*|Keeps a suitcase tidy.
-Travel neck pillow|1|travel|a|*|Comfort on long rides.
-Scratch-off world map|1|travel,home|at|*,grad|Scratch off each place they visit.
-Carry-on suitcase|4|travel|at|*,grad|A good one lasts for years.
-Leather passport holder|1|travel|at|*,grad|Neat and personal.
-Weekend getaway plan|4|travel|p|anniv,bday|Book a night away and give the plan.
-Universal travel adapter|1|travel,tech|a|*|Works in most countries.
-Watercolour starter set|1|art|atk|*|Paints, brushes and good paper.
-Sketchbook and drawing pencils|1|art|atk|*|Simple and inspiring.
-Pottery or painting class|3|art|a|*,bday|A fun night out.
-Embroidery kit|1|art|a|*|Relaxing, with a pattern included.
-Kids craft box|1|art|k|*|Glitter, glue and lots of ideas.
-Calligraphy pen set|1|art|at|*|Beautiful handwriting, step by step.
-Herb garden kit|1|garden,cook|a|*,house|Grow basil and mint on a windowsill.
-Garden gloves and pruners|2|garden|amgd|*|Tools they will reach for every week.
-Seed collection|1|garden|ag|*|Flowers or vegetables for next season.
-Window bird feeder|1|garden,outdoor|agk|*|Wildlife from the kitchen window.
-Raised garden bed|3|garden|amgd|*|Easier gardening, less bending.
-Kids grow-your-own kit|1|garden|k|*|Watch seeds sprout in days.
-Custom pet portrait|2|pets,art|at|*|Their pet as art.
-Pet treat subscription|2|pets|a|*|Monthly treats for the dog or cat.
-Engraved pet ID tag|1|pets|at|*|Practical and cute.
-Cozy pet bed|2|pets|at|*|The pet will thank you.
-Pet camera|3|pets,tech|a|*|Check in on them from work.
-Experience day|4|any|a|bday,anniv,grad|A cooking class, boat trip or hot-air ride: a memory, not a thing.
-Handwritten letter with their favourite treats|1|any|a|thanks,anniv,just,bday|Costs little and means a lot.
-Restaurant gift card|2|any|a|thanks,grad,*|Dinner on you.
-Desk plant and a nice notebook|1|any|c|thanks,*|Safe and useful at work.
-Gourmet chocolate box|1|any,cook|a|thanks,holiday,just,*|Always a hit.
-Compact travel umbrella|1|any,travel|ac|*|A small luxury for rainy days.
-Engraved pen|2|any|cdg|grad,thanks|Classic and personal.
-Memory jar of 52 notes|1|any|psmf|anniv,bday,just|One note to read each week.
-Date night box|2|any|p|anniv,just,*|Games, snacks and questions for two.
-Cash in a fun graduation card|1|any|t|grad|Make money feel special.
-Plush toy|1|any|k|*|A soft new friend.
-Kids science experiment kit|2|any,art|k|*|Volcanoes, slime and crystals.
-Coffee shop gift card|1|any,coffee|act|thanks,*|A small thank-you they will use.
-Kids bike|4|outdoor,fit|k|*|A first big-kid bike (add a helmet).
-Kids tablet with a sturdy case|4|tech,games,books|k|*|Games, books and videos with parent controls.
-Backyard mini trampoline|4|fit,games,outdoor|k|*|Burns energy on rainy and sunny days.
-Theme park or zoo day out|4|any,outdoor|kt|bday,*|A full day they will talk about for weeks.
-Kids GPS smartwatch|3|tech|k|*|Calls and location for peace of mind.
-Beginner telescope|3|outdoor,tech,books|ktg|*|Moon craters from the back garden.
-Teen cooking class|3|cook|kt|*|Learn real dishes with friends.
-Gaming headset|3|games,tech,music|at|*|Clear chat and great sound.
-Game console|4|games,tech|kt|*,holiday|The big wish-list gift.
-VR headset|4|games,tech,fit|at|*|Games and workouts in virtual reality.
-Drawing tablet|4|art,tech|at|*|Digital art with a real pen feel.
-Sewing machine|4|art,home|a|*|For menders and makers.
-Two-person camping tent|4|outdoor,travel|at|*|Ready for weekend trips.
-Paddleboard or kayak rental day|3|outdoor,fit|at|*|A day on the water.
-Indoor smart herb garden|3|garden,cook,tech|at|*,house|Fresh herbs all year, no green thumb needed.
-Premium garden tool set with bag|4|garden|amgd|*|Tools that last a lifetime.
-Terrarium kit|1|garden,art|atk|*|A tiny world in a jar.
-Pet DNA test|3|pets|a|*|Find out what mix their dog really is.
-Automatic pet feeder with camera|4|pets,tech|a|*|Feed and see the pet from anywhere.
-Dog training class pack|3|pets|a|*|Better walks for everyone.
-Mini cold-brew maker|1|coffee|at|*|Smooth iced coffee overnight.
-Bubble tea kit|1|coffee,cook|tkf|*|Make cafe drinks at home.
-Puzzle subscription box|3|games|ag|*|A new puzzle each month.
-Ticket to a game or match|4|any,fit|at|*,bday|Great seats to watch their team.`;
-const G=RAW.trim().split('\n').map((l,i)=>{const [name,tier,ints,who,occ,why]=l.split('|');return{id:i,name,tier:+tier,ints:ints.split(','),who,occ:occ.split(','),why}});
+const RAW=`Good chef's knife|3|cook|a|*|A sharp 8-inch knife makes every meal easier.|8 inch chef knife
+Cast iron skillet|2|cook|a|*,house|Lasts for decades and gets better with use.|cast iron skillet 10 inch
+Olive oil and vinegar gift set|2|cook|a|*,house,thanks|Pretty bottles, used every day.|olive oil and balsamic vinegar gift set
+Spice blend sampler|1|cook|at|*|A handful of blends to try new flavours.|spice blend sampler gift set
+Instant-read meat thermometer|1|cook,tech|a|*|Perfectly cooked meat every time.|instant read meat thermometer
+Cookbook of their favourite cuisine|1|cook,books|at|*|Pick the food they love to eat out.|cookbook
+Pasta-making kit|2|cook|pfsm|*|A fun weekend project for two.|pasta maker machine kit
+Hot sauce tasting set|1|cook|at|*|Small bottles from mild to wild.|hot sauce gift set variety
+Engraved wooden cutting board|2|cook,home|a|*,house,anniv|A name or a special date on it.|personalized wooden cutting board
+Stand mixer|4|cook|pm|*|The big upgrade for a keen baker.|stand mixer
+Air fryer|3|cook,tech|a|*,house|Quick, crispy food with little oil.|air fryer
+Kids baking set with apron|1|cook|k|*|Mini tools and an easy recipe card.|kids baking set with apron
+Jar of homemade cookies|1|cook|a|thanks,holiday,just|Bake a batch and fill a nice jar.|glass cookie jar with lid
+Pour-over coffee set|2|coffee|a|*|Dripper, filters and a bag of good beans.|pour over coffee dripper set
+Coffee subscription (3 months)|3|coffee|a|*|Fresh beans from a local roaster at the door.|
+Insulated travel mug|1|coffee,travel|at|*,thanks|Keeps drinks hot for hours.|insulated travel coffee mug
+Loose-leaf tea sampler|1|coffee|a|*,thanks|A few teas to find a new favourite.|loose leaf tea sampler
+Milk frother|1|coffee|a|*|Cafe-style foam at home.|handheld milk frother
+Espresso machine|4|coffee,tech|pmds|*|For the daily latte drinker.|espresso machine
+Personalised photo mug|1|coffee|a|*,thanks|A photo or an inside joke on a mug.|custom photo coffee mug
+Temperature-control smart mug|3|coffee,tech|a|*|Keeps coffee at the perfect warmth.|temperature control smart mug
+Wireless earbuds|3|tech,music,fit|at|*,grad|For the gym, the commute and calls.|wireless earbuds
+Portable phone charger|1|tech,travel|at|*|Never run out of battery again.|portable phone charger power bank
+Smart speaker|2|tech,music,home|at|*|Music, timers and questions by voice.|smart speaker
+Phone tripod with remote|1|tech,art|at|*|Better photos, videos and calls.|phone tripod with remote
+Digital photo frame, pre-loaded|3|tech,home|mgd|*,holiday|Load family photos before you give it.|digital photo frame wifi
+Bluetooth item tracker|1|tech,travel|at|*|Find keys, wallet or bags fast.|bluetooth item tracker
+E-reader|3|tech,books|at|*,grad|Thousands of books, easy on the eyes.|e-reader
+Wireless charging stand|1|tech|ac|*|Tidy desk, phone always charged.|wireless charging stand
+Mechanical keyboard|3|tech,games|tsfp|*|Satisfying to type on, great for gaming.|mechanical keyboard
+Instant camera with film|2|tech,art|tkfs|*|Photos you can hold right away.|instant camera with film
+Fitness tracker watch|4|tech,fit|at|*|Steps, sleep and workouts on the wrist.|fitness tracker watch
+Kids coding robot|3|tech,games|k|*|Learn to code by playing.|kids coding robot toy
+Noise-cancelling headphones|4|tech,music,travel|at|*,grad|Peace and quiet on flights and at work.|noise cancelling headphones
+Insulated water bottle|1|outdoor,fit|atk|*|Cold all day on hikes or at the gym.|insulated water bottle
+Travel hammock with straps|2|outdoor,travel|at|*|Set up anywhere in two minutes.|camping hammock with straps
+Rechargeable headlamp|1|outdoor|at|*|Hands-free light for camping and power cuts.|rechargeable headlamp
+Waterproof picnic blanket|2|outdoor|a|*,anniv,house|Park days and outdoor concerts.|waterproof picnic blanket
+Local hiking trail guidebook|1|outdoor,books,travel|a|*|New hikes close to home.|hiking guidebook
+Compact camping cook set|2|outdoor,cook|a|*|Small pots and a stove for trips.|camping cookware set
+National parks annual pass|3|outdoor,travel|a|*|A year of park visits.|
+Binoculars|2|outdoor|agk|*|Birds, views and ball games.|binoculars for adults
+Kids explorer kit|1|outdoor|k|*|Magnifier, compass and a bug box.|kids explorer kit with binoculars and compass
+S'mores kit with roasting sticks|1|outdoor,cook|atk|*,just|An instant fun night by the fire.|smores roasting sticks set
+Yoga mat and strap|2|fit,beauty|at|*|Good grip for home workouts.|yoga mat with strap
+Resistance band set|1|fit|at|*|A full workout that fits in a drawer.|resistance band set
+Foam roller|1|fit|at|*|Helps sore muscles after a run.|foam roller
+Massage gun|3|fit,beauty|a|*|Deep muscle relief at home.|massage gun
+Running belt|1|fit|at|*|Holds phone and keys on runs.|running belt phone holder
+Class pack at a local gym or studio|3|fit|a|*|A push to try something new.|
+Adjustable dumbbells|4|fit|pdsf|*|A home gym in two pieces.|adjustable dumbbells
+Weighted jump rope|1|fit|atk|*|Fast cardio anywhere.|weighted jump rope
+New book by their favourite author|1|books|at|*|Check what they have read first.|
+Book subscription box|3|books|a|*|A surprise read every month.|
+Clip-on reading light|1|books|atk|*|Read in bed without waking anyone.|clip on book light
+"From the library of" book embosser|2|books|a|*|A personal stamp for their books.|personalized book embosser
+Bookstore gift card and a treat|1|books|act|thanks,*|Simple and always welcome.|
+Picture book bundle|1|books|k|*|Three books at their reading level.|children's picture books set
+Journal and a nice pen|1|books,art|at|*,grad|For notes, goals or stories.|journal notebook and gel pens
+Audiobook membership (3 months)|2|books,travel|a|*|Books for the commute.|
+Weighted blanket|3|home,beauty|at|*|Calming and cozy for sleep.|weighted blanket
+Scented candle trio|1|home,beauty|a|*,thanks,house|A cozy, safe pick.|scented candle gift set
+Soft throw blanket|2|home|a|*,holiday|Always gets used.|soft throw blanket
+Houseplant in a nice pot|1|home,garden|a|*,house,thanks|Easy plants like pothos or snake plant.|pothos plant in ceramic pot
+Framed print of a place they love|2|home,travel,art|a|*,house,anniv|Their city, hometown or first-date spot.|custom city map print frame
+Cozy slippers|1|home|atk|*,holiday|Warm feet all winter.|cozy slippers
+Plush bathrobe|2|home,beauty|pmg|*|Soft and warm after a shower.|plush bathrobe
+Star map of a special night|2|home|p|anniv|The sky on the night you met.|custom star map print
+Doormat with a funny line|1|home|a|house|Makes every guest smile.|funny doormat
+Aroma diffuser with oils|2|home,beauty|a|*|A calm scent for any room.|essential oil diffuser with oils set
+Photo book of the year|2|home,art|pmgd|*,holiday,anniv|Your best photos, printed.|photo album book
+Spa gift set|2|beauty|pmsfg|*|Bath salts, lotion and a face mask.|spa gift set for women
+Silk pillowcase|2|beauty|pmsf|*|Soft on hair and skin.|silk pillowcase
+Hand cream trio|1|beauty|a|*,thanks|Small and useful at a desk.|hand cream gift set
+Spa day voucher|4|beauty|pm|bday,anniv,*|A real day off.|
+Mini skincare set|1|beauty|tsf|*|Fun to try.|mini skincare set
+Bath bombs|1|beauty|tkf|*|Colourful and fizzy.|bath bombs gift set
+Grooming kit|2|beauty|pd|*|Beard oil, trimmer or a shaving set.|men's grooming kit
+Heated eye mask|1|beauty,travel|a|*|Relaxes tired eyes.|heated eye mask
+Board game for 2-6 players|2|games|at|*,holiday,house|Game nights at home.|family board game
+Party card game|1|games|tfs|*|Quick, loud and funny.|party card game for adults
+1000-piece jigsaw puzzle|1|games,home|ag|*|A calm project for a rainy day.|1000 piece jigsaw puzzle
+Video game gift card|2|games,tech|tk|*|Lets them pick the game.|
+Building brick set|2|games,art|kt|*|Hours of building.|building brick set
+Retro handheld game console|3|games,tech|tsf|*|Classic games in a pocket.|retro handheld game console
+Escape room in a box|1|games|at|*|A mystery to solve together.|escape room game box
+Wooden chess set|2|games|adgt|*|Lasts a lifetime.|wooden chess set
+Lawn game set (ring toss or cornhole)|2|games,outdoor|a|*,house|Great for barbecues.|cornhole set
+Vinyl record of a favourite album|1|music|at|*|Check they own a record player.|
+Record player|3|music,home|at|*|Warm sound and a great look.|bluetooth record player
+Concert tickets|4|music|at|*,bday,anniv|An experience, not a thing.|
+Beginner ukulele|2|music|ktsf|*|Easy to learn with free videos.|beginner ukulele kit
+Portable Bluetooth speaker|2|music,outdoor,tech|at|*|Music at the beach or the park.|portable bluetooth speaker waterproof
+Music lessons (3 sessions)|3|music|kt|*|A new skill to start.|
+Kids karaoke microphone|1|music|k|*|Sing-along fun.|kids karaoke microphone
+Packing cubes|1|travel|at|*|Keeps a suitcase tidy.|packing cubes
+Travel neck pillow|1|travel|a|*|Comfort on long rides.|memory foam neck pillow travel
+Scratch-off world map|1|travel,home|at|*,grad|Scratch off each place they visit.|scratch off world map
+Carry-on suitcase|4|travel|at|*,grad|A good one lasts for years.|carry on suitcase
+Leather passport holder|1|travel|at|*,grad|Neat and personal.|leather passport holder
+Weekend getaway plan|4|travel|p|anniv,bday|Book a night away and give the plan.|weekender travel bag
+Universal travel adapter|1|travel,tech|a|*|Works in most countries.|universal travel adapter
+Watercolour starter set|1|art|atk|*|Paints, brushes and good paper.|watercolor paint set with brushes and paper
+Sketchbook and drawing pencils|1|art|atk|*|Simple and inspiring.|sketchbook and drawing pencils set
+Pottery or painting class|3|art|a|*,bday|A fun night out.|
+Embroidery kit|1|art|a|*|Relaxing, with a pattern included.|embroidery kit for beginners
+Kids craft box|1|art|k|*|Glitter, glue and lots of ideas.|kids craft kit
+Calligraphy pen set|1|art|at|*|Beautiful handwriting, step by step.|calligraphy pen set
+Herb garden kit|1|garden,cook|a|*,house|Grow basil and mint on a windowsill.|herb garden starter kit
+Garden gloves and pruners|2|garden|amgd|*|Tools they will reach for every week.|garden gloves and pruning shears set
+Seed collection|1|garden|ag|*|Flowers or vegetables for next season.|garden seeds variety pack
+Window bird feeder|1|garden,outdoor|agk|*|Wildlife from the kitchen window.|window bird feeder
+Raised garden bed|3|garden|amgd|*|Easier gardening, less bending.|raised garden bed
+Kids grow-your-own kit|1|garden|k|*|Watch seeds sprout in days.|kids grow your own plant kit
+Custom pet portrait|2|pets,art|at|*|Their pet as art.|custom pet portrait gift
+Pet treat subscription|2|pets|a|*|Monthly treats for the dog or cat.|
+Engraved pet ID tag|1|pets|at|*|Practical and cute.|engraved pet ID tag
+Cozy pet bed|2|pets|at|*|The pet will thank you.|cozy pet bed
+Pet camera|3|pets,tech|a|*|Check in on them from work.|pet camera with treat dispenser
+Experience day|4|any|a|bday,anniv,grad|A cooking class, boat trip or hot-air ride: a memory, not a thing.|
+Handwritten letter with their favourite treats|1|any|a|thanks,anniv,just,bday|Costs little and means a lot.|stationery letter writing set
+Restaurant gift card|2|any|a|thanks,grad,*|Dinner on you.|
+Desk plant and a nice notebook|1|any|c|thanks,*|Safe and useful at work.|desk succulent plant and notebook
+Gourmet chocolate box|1|any,cook|a|thanks,holiday,just,*|Always a hit.|gourmet chocolate gift box
+Compact travel umbrella|1|any,travel|ac|*|A small luxury for rainy days.|compact travel umbrella
+Engraved pen|2|any|cdg|grad,thanks|Classic and personal.|engraved pen gift set
+Memory jar of 52 notes|1|any|psmf|anniv,bday,just|One note to read each week.|memory jar with note cards
+Date night box|2|any|p|anniv,just,*|Games, snacks and questions for two.|date night games for couples
+Cash in a fun graduation card|1|any|t|grad|Make money feel special.|graduation money holder card
+Plush toy|1|any|k|*|A soft new friend.|plush toy stuffed animal
+Kids science experiment kit|2|any,art|k|*|Volcanoes, slime and crystals.|kids science experiment kit
+Coffee shop gift card|1|any,coffee|act|thanks,*|A small thank-you they will use.|
+Kids bike|4|outdoor,fit|k|*|A first big-kid bike (add a helmet).|kids bike
+Kids tablet with a sturdy case|4|tech,games,books|k|*|Games, books and videos with parent controls.|kids tablet with case
+Backyard mini trampoline|4|fit,games,outdoor|k|*|Burns energy on rainy and sunny days.|kids mini trampoline
+Theme park or zoo day out|4|any,outdoor|kt|bday,*|A full day they will talk about for weeks.|
+Kids GPS smartwatch|3|tech|k|*|Calls and location for peace of mind.|kids smartwatch
+Beginner telescope|3|outdoor,tech,books|ktg|*|Moon craters from the back garden.|beginner telescope
+Teen cooking class|3|cook|kt|*|Learn real dishes with friends.|teen cookbook
+Gaming headset|3|games,tech,music|at|*|Clear chat and great sound.|gaming headset
+Game console|4|games,tech|kt|*,holiday|The big wish-list gift.|
+VR headset|4|games,tech,fit|at|*|Games and workouts in virtual reality.|VR headset
+Drawing tablet|4|art,tech|at|*|Digital art with a real pen feel.|drawing tablet
+Sewing machine|4|art,home|a|*|For menders and makers.|sewing machine for beginners
+Two-person camping tent|4|outdoor,travel|at|*|Ready for weekend trips.|2 person camping tent
+Paddleboard or kayak rental day|3|outdoor,fit|at|*|A day on the water.|
+Indoor smart herb garden|3|garden,cook,tech|at|*,house|Fresh herbs all year, no green thumb needed.|indoor smart herb garden
+Premium garden tool set with bag|4|garden|amgd|*|Tools that last a lifetime.|garden tool set with tote bag
+Terrarium kit|1|garden,art|atk|*|A tiny world in a jar.|terrarium kit
+Pet DNA test|3|pets|a|*|Find out what mix their dog really is.|dog DNA test kit
+Automatic pet feeder with camera|4|pets,tech|a|*|Feed and see the pet from anywhere.|automatic pet feeder with camera
+Dog training class pack|3|pets|a|*|Better walks for everyone.|dog training treats and clicker
+Mini cold-brew maker|1|coffee|at|*|Smooth iced coffee overnight.|cold brew coffee maker
+Bubble tea kit|1|coffee,cook|tkf|*|Make cafe drinks at home.|bubble tea kit
+Puzzle subscription box|3|games|ag|*|A new puzzle each month.|
+Ticket to a game or match|4|any,fit|at|*,bday|Great seats to watch their team.|`;
+const G=RAW.trim().split('\n').map((l,i)=>{const [name,tier,ints,who,occ,why,q]=l.split('|');return{id:i,name,tier:+tier,ints:ints.split(','),who,occ:occ.split(','),why,q}});
 const ADULT='pmdfscg';
 const fitsWho=(g,w)=>g.who.includes(w)||(g.who.includes('a')&&ADULT.includes(w));
 
@@ -584,13 +624,13 @@ function next(){if(st.step<3){st.step++;save();renderQuiz()}else{st.page=0;st.se
 function ideaEl(g,n){
   const fav=st.favs.find(f=>f.id===g.id);
   const d=document.createElement('div');d.className='card idea';
-  d.innerHTML=(n?'<div class="n">'+n+'</div>':'')+'<div class="grow"><div class="t">'+esc(g.name)+'</div><div class="why">'+esc(g.why)+'</div><div class="tags"><span class="badge">'+esc(label(BUDGET,g.tier))+'</span>'+g.ints.filter(x=>x!=='any').map(x=>'<span class="badge">'+esc(label(INTEREST,x))+'</span>').join('')+(fav&&fav.for?'<span class="badge">for '+esc(fav.for)+'</span>':'')+'</div></div><button class="heart" aria-label="Save idea" aria-pressed="'+!!fav+'">'+(fav?'♥':'♡')+'</button>';
+  d.innerHTML=(n?'<div class="n">'+n+'</div>':'')+'<div class="grow"><div class="t">'+esc(g.name)+'</div><div class="why">'+esc(g.why)+'</div><div class="tags"><span class="badge">'+esc(label(BUDGET,g.tier))+'</span>'+g.ints.filter(x=>x!=='any').map(x=>'<span class="badge">'+esc(label(INTEREST,x))+'</span>').join('')+(fav&&fav.for?'<span class="badge">for '+esc(fav.for)+'</span>':'')+'</div>'+(g.q?'<a class="shop" href="'+esc(amzUrl(g.q))+'" target="_blank" rel="sponsored noopener">Find it on Amazon &#8599;</a>':'')+'</div><button class="heart" aria-label="Save idea" aria-pressed="'+!!fav+'">'+(fav?'♥':'♡')+'</button>';
   d.querySelector('.heart').onclick=()=>{const i=st.favs.findIndex(f=>f.id===g.id);if(i>=0){st.favs.splice(i,1);toast('Removed from saved')}else{st.favs.unshift({id:g.id,for:label(WHO,st.who)||''});toast('Saved')}save();updFav();if(st.view==='favs')renderFavs();else renderResults()};
   return d;
 }
 function renderResults(){
   const all=ranked(),r=$('#results');const start=st.page*5,slice=all.slice(start,start+5);
-  r.innerHTML='<div class="card"><div class="row between"><h2 style="margin:0">Ideas for your '+esc(label(WHO,st.who).toLowerCase())+'</h2></div><p class="summary">'+esc(label(BUDGET,st.budget))+' &middot; '+esc(label(OCC,st.occ))+(st.ints.length?' &middot; '+esc(st.ints.map(x=>label(INTEREST,x)).join(', ')):'')+'</p>'+
+  r.innerHTML='<div class="card"><div class="row between"><h2 style="margin:0">Ideas for your '+esc(label(WHO,st.who).toLowerCase())+'</h2></div><p class="summary">'+esc(label(BUDGET,st.budget))+' &middot; '+esc(label(OCC,st.occ))+(st.ints.length?' &middot; '+esc(st.ints.map(x=>label(INTEREST,x)).join(', ')):'')+'</p><p class="tiny muted" style="margin:-4px 0 12px">Tap "Find it on Amazon" on an idea to browse it. Optional. '+ASSOC+'</p>'+
     '<div class="row"><button class="primary grow" id="more">'+(start+5<all.length?'Show 5 more':'Shuffle ideas')+'</button><button class="ghost" id="restart">Start over</button></div></div><div id="ideas"></div>';
   const box=$('#ideas',r);
   if(!slice.length)box.innerHTML='<div class="card empty">No ideas for that mix. Try a bigger budget or fewer interests.</div>';
