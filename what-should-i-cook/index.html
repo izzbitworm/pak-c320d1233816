@@ -236,6 +236,10 @@ ol.steps{margin:0;padding-left:20px}ol.steps li{margin:0 0 6px}
 .heart{min-width:44px;min-height:44px;border-radius:999px;background:transparent;font-size:calc(22px*var(--fs));padding:0;color:var(--muted)}
 .heart[aria-pressed="true"]{color:var(--accent)}
 .pick{border:2px solid var(--accent)}
+.own{margin:16px 0 16px;border-top:1px solid var(--line);padding-top:14px}
+.own form{display:flex;gap:8px}.own form input{flex:1;min-width:0}.own form button{flex:none;min-width:84px}
+.own .chip{padding-right:10px}.own .chip small{display:block;font-weight:400;font-size:calc(11.5px*var(--fs));color:var(--muted);line-height:1.2}
+.mine{font-size:calc(13.5px*var(--fs));color:var(--muted);margin:2px 4px 10px}
 .lbl2{font-size:calc(13px*var(--fs));font-weight:600;color:var(--muted);margin:10px 0 6px}
 </style>
 </head>
@@ -256,6 +260,12 @@ ol.steps{margin:0;padding-left:20px}ol.steps li{margin:0 0 6px}
       <div class="row between"><h2 style="margin:0">What is in your kitchen?</h2><button class="ghost small" id="clearHave" style="min-height:40px">Clear</button></div>
       <p class="tiny muted" style="margin:6px 0 14px">Salt, pepper, oil, water and basic spices are always counted.</p>
       <div id="groups"></div>
+      <div class="own">
+        <h3 style="font-size:calc(13px*var(--fs));text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 8px">Your own ingredients</h3>
+        <form id="ownForm" autocomplete="off"><input id="ownIn" placeholder="Something not above, e.g. salmon" aria-label="Add your own ingredient" maxlength="40" enterkeyhint="done"><button class="primary" type="submit">Add</button></form>
+        <p class="tiny muted" style="margin:6px 0 8px">Saved on this phone. Tap one to remove it.</p>
+        <div class="chips" id="ownChips"></div>
+      </div>
       <button class="primary block" id="seeRecipes">See what I can make</button>
     </div>
   </section>
@@ -268,6 +278,7 @@ ol.steps{margin:0;padding-left:20px}ol.steps li{margin:0 0 6px}
       <div class="seg" id="matchSeg"><button data-v="0">Make now</button><button data-v="2">Missing 1-2</button><button data-v="99">All</button></div>
       <button class="primary block" id="random" style="margin-top:14px">&#127922; Surprise me</button>
     </div>
+    <div class="mine hide" id="mine"></div>
     <div id="pickBox"></div>
     <div class="row between small muted" style="margin:4px 4px 8px"><span id="resN"></span></div>
     <div id="results"></div>
@@ -405,7 +416,7 @@ function initTheme(){
 }
 // ---- Legal: Terms, Privacy, Do Not Sell. The link version has real pages; the single-file apps show the same text in a sheet. ----
 const LEGAL=null;
-const KITVER='1.5';
+const KITVER='1.6';
 // Help page: mailto buttons get the app, version and phone details filled in (nothing is sent until the person presses send)
 function fillHelp(root){
   const from=(new URLSearchParams(location.search).get('from'))||(typeof APP!=='undefined'&&APP!=='legal'&&APP!=='kit'?APP:'')||'unknown';
@@ -504,10 +515,16 @@ const TOOLS={
 };
 const K='pak-cook-v1';
 const S=store.get(K,{})||{};
-const st={have:new Set(Array.isArray(S.have)?S.have:[]),saved:new Set(Array.isArray(S.saved)?S.saved:[]),time:+S.time||0,match:S.match==null?2:+S.match,tab:S.tab||'have'};
+const st={have:new Set(Array.isArray(S.have)?S.have:[]),saved:new Set(Array.isArray(S.saved)?S.saved:[]),custom:Array.isArray(S.custom)?S.custom.filter(x=>typeof x==='string').slice(0,60):[],time:+S.time||0,match:S.match==null?2:+S.match,tab:S.tab||'have'};
 let pickId=null;
-const save=()=>store.set(K,{have:[...st.have],saved:[...st.saved],time:st.time,match:st.match,tab:st.tab});
-const missing=r=>r.req.filter(x=>!st.have.has(x));
+const save=()=>store.set(K,{custom:st.custom,have:[...st.have],saved:[...st.saved],time:st.time,match:st.match,tab:st.tab});
+const stem=w=>{w=w.replace(/ies$/,'y').replace(/(ch|sh|x|ss|o)es$/,'$1');return w.length>3&&/s$/.test(w)&&!/ss$/.test(w)?w.slice(0,-1):w};
+const words=t=>String(t).toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(Boolean).map(stem);
+// your own ingredient counts when it is part of the recipe's ingredient name ("tomato" in "canned tomatoes") or the other way round ("cheddar cheese" for "cheese")
+const sameThing=(c,x)=>{const a=words(c),b=words(x);return a.length>0&&b.length>0&&(a.every(w=>b.includes(w))||b.every(w=>a.includes(w)))};
+const haveIt=x=>st.have.has(x)||st.custom.some(c=>sameThing(c,x));
+const customUsed=c=>R.some(r=>r.req.concat(r.opt).some(x=>sameThing(c,x)));
+const missing=r=>r.req.filter(x=>!haveIt(x));
 
 function tab(t){st.tab=t;save();$$('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));['have','recipes','saved'].forEach(x=>$('#tab-'+x).classList.toggle('hide',x!==t));if(t==='recipes')renderResults();if(t==='saved')renderSaved();window.scrollTo(0,0)}
 $$('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
@@ -521,8 +538,20 @@ function renderGroups(){
     g.appendChild(d);
   });count();
 }
-function count(){const n=st.have.size;$('#haveN').textContent=n;const now=R.filter(r=>!missing(r).length).length;$('#sub').textContent=n?now+' recipe'+(now===1?'':'s')+' you can make now':'Tap what you have'}
-$('#clearHave').onclick=()=>{if(!st.have.size)return;const old=new Set(st.have);st.have.clear();save();renderGroups();toast('Cleared','Undo',()=>{st.have=old;save();renderGroups()})};
+function count(){const n=st.have.size+st.custom.length;$('#haveN').textContent=n;const now=R.filter(r=>!missing(r).length).length;$('#sub').textContent=n?now+' recipe'+(now===1?'':'s')+' you can make now':'Tap what you have'}
+$('#clearHave').onclick=()=>{if(!st.have.size&&!st.custom.length)return;const old=new Set(st.have),oc=st.custom.slice();st.have.clear();st.custom=[];save();renderGroups();renderOwn();toast('Cleared','Undo',()=>{st.have=old;st.custom=oc;save();renderGroups();renderOwn()})};
+function renderOwn(){
+  const box=$('#ownChips');box.innerHTML='';
+  st.custom.forEach(c=>{const b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-pressed','true');b.setAttribute('aria-label','Remove '+c);
+    b.innerHTML=esc(c)+' &times;'+(customUsed(c)?'':'<small>you have it</small>');
+    b.onclick=()=>{const i=st.custom.indexOf(c);if(i<0)return;st.custom.splice(i,1);save();renderOwn();count();toast('Removed '+c,'Undo',()=>{st.custom.splice(i,0,c);save();renderOwn();count()})};box.appendChild(b)});
+  count();
+}
+$('#ownForm').onsubmit=e=>{e.preventDefault();
+  const v=$('#ownIn').value.trim().replace(/\s+/g,' ').slice(0,40);if(!v)return;
+  if(st.custom.some(c=>c.toLowerCase()===v.toLowerCase())){toast('Already added');$('#ownIn').value='';return}
+  if(st.custom.length>=60){toast('That is plenty. Remove one first');return}
+  st.custom.push(v);$('#ownIn').value='';save();renderOwn();};
 $('#seeRecipes').onclick=()=>tab('recipes');
 
 function segInit(id,key){const seg=$(id);const sync=()=>$$('button',seg).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===st[key]));
@@ -539,14 +568,18 @@ function card(r,isPick){
   d.innerHTML='<summary><div class="grow"><div class="t">'+(isPick?'&#127922; ':'')+esc(r.name)+'</div><div class="meta">'+r.mins+' min &middot; serves '+r.serves+'</div>'+
     '<div class="need '+(m.length?'miss':'ok')+'">'+(m.length?'Need: '+esc(m.join(', ')):'You have everything ('+have+'/'+r.req.length+')')+'</div></div>'+
     '<button type="button" class="heart" aria-label="Save recipe" aria-pressed="'+st.saved.has(r.id)+'">'+(st.saved.has(r.id)?'♥':'♡')+'</button></summary>'+
-    '<div class="body"><div class="ing">'+r.req.map(x=>'<span class="'+(st.have.has(x)?'have':'')+'">'+esc(x)+'</span>').join('')+r.opt.map(x=>'<span class="opt'+(st.have.has(x)?' have':'')+'">'+esc(x)+' (optional)</span>').join('')+'</div>'+
+    '<div class="body"><div class="ing">'+r.req.map(x=>'<span class="'+(haveIt(x)?'have':'')+'">'+esc(x)+'</span>').join('')+r.opt.map(x=>'<span class="opt'+(haveIt(x)?' have':'')+'">'+esc(x)+' (optional)</span>').join('')+'</div>'+
     '<ol class="steps">'+r.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>'+toolsRow(r)+'</div>';
   const h=d.querySelector('.heart');h.onclick=e=>{e.preventDefault();e.stopPropagation();if(st.saved.has(r.id)){st.saved.delete(r.id);toast('Removed from saved')}else{st.saved.add(r.id);toast('Saved')}save();h.setAttribute('aria-pressed',st.saved.has(r.id));h.textContent=st.saved.has(r.id)?'♥':'♡';if(st.tab==='saved')renderSaved()};
   return d;
 }
+const joinOr=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 function renderResults(){
   const list=filtered(),box=$('#results');box.innerHTML='';
-  $('#resN').textContent=list.length+' recipe'+(list.length===1?'':'s')+(st.have.size?'':' (tap what you have first for better matches)');
+  const mine=$('#mine'),unused=st.custom.filter(c=>!customUsed(c));
+  mine.classList.toggle('hide',!st.custom.length);
+  mine.textContent=st.custom.length?'Your own: '+st.custom.join(', ')+(unused.length?'. You have '+joinOr(unused)+', but no recipe here uses '+(unused.length===1?'it':'them')+' yet.':'. Recipes that use them count them as in your kitchen.'):'';
+  $('#resN').textContent=list.length+' recipe'+(list.length===1?'':'s')+(st.have.size||st.custom.length?'':' (tap what you have first for better matches)');
   if(!list.length){box.innerHTML='<div class="card empty">Nothing matches yet. Try "Missing 1-2" or a longer time, or add what you have.</div>'}
   list.forEach(r=>{if(r.id!==pickId)box.appendChild(card(r))});
   const pb=$('#pickBox');pb.innerHTML='';if(pickId!=null){pb.appendChild(card(R[pickId],true))}
@@ -559,7 +592,7 @@ $('#random').onclick=()=>{
   pickId=pool[Math.floor(Math.random()*pool.length)].id;renderResults();$('#random').innerHTML='&#127922; Pick another';
 };
 function renderSaved(){const b=$('#savedList');b.innerHTML='';const l=R.filter(r=>st.saved.has(r.id));if(!l.length){b.innerHTML='<div class="card empty">Tap the heart on any recipe to keep it here.</div>';return}l.forEach(r=>b.appendChild(card(r)))}
-initTheme();renderGroups();segInit('#timeSeg','time');segInit('#matchSeg','match');tab(st.have.size?st.tab:'have');
+initTheme();renderGroups();renderOwn();segInit('#timeSeg','time');segInit('#matchSeg','match');tab(st.have.size||st.custom.length?st.tab:'have');
 </script>
 <script>
 // Web (link) version only. v1.3: "All apps" button back to the start page, a visible offline status

@@ -250,6 +250,7 @@ html:root[data-look="barbershop"][data-alt]{--bg:#0e1830;--card:#16233f;--ink:#f
 <h3>Refunds</h3>
 <p>Not happy? Ask within 14 days of buying for a full refund, no questions asked. Refunds go back through Payhip to your original payment method.</p>
 <h3 id="whatsnew">What's new</h3>
+<p><b>1.6</b>: Grocery Budget has an In the store mode (tick items, add unplanned ones, always-visible budget line), gentle pairing reminders, a Share list button and a Pantry staples card. What Should I Cook lets you add your own ingredients.</p>
 <p><b>1.5</b>: six new themes with a picture at the top and a light and a dark side: Carbon, Workshop, Outdoors, Stadium, Racing and Barbershop. Open Look to pick one.</p>
 <p><b>1.4</b>: every gift idea has an optional Amazon search link. Recipes list the kitchen tools they use. The packing list links its items and adds Trip extras from Travel Bliss. New Help page with quick answers and a way to write to us.</p>
 <p><b>1.3.1</b>: Bill Splitter now counts the item you are still typing.</p>
@@ -388,7 +389,7 @@ function initTheme(){
 }
 // ---- Legal: Terms, Privacy, Do Not Sell. The link version has real pages; the single-file apps show the same text in a sheet. ----
 const LEGAL=null;
-const KITVER='1.5';
+const KITVER='1.6';
 // Help page: mailto buttons get the app, version and phone details filled in (nothing is sent until the person presses send)
 function fillHelp(root){
   const from=(new URLSearchParams(location.search).get('from'))||(typeof APP!=='undefined'&&APP!=='legal'&&APP!=='kit'?APP:'')||'unknown';

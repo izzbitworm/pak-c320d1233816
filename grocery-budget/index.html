@@ -238,6 +238,25 @@ html:root[data-look="barbershop"][data-alt]{--bg:#0e1830;--card:#16233f;--ink:#f
 .trip ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:calc(14px*var(--fs))}
 .ok-b{background:var(--ok-bg);color:var(--ok)}.over-b{background:var(--danger-bg);color:var(--danger)}
 .quick{margin-top:10px}.quick .chip{min-height:40px;font-size:calc(14px*var(--fs))}
+.status{position:sticky;top:0;z-index:6;margin:0 0 10px;padding:11px 14px;border-radius:12px;font-weight:700;font-size:calc(15px*var(--fs));line-height:1.3;border:1.5px solid transparent;font-variant-numeric:tabular-nums}
+.status.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.status.warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
+.status.over{background:var(--danger-bg);color:var(--danger);border-color:var(--danger)}
+.modecard .seg button{min-height:46px;font-weight:700}
+.modecard p{margin:8px 2px 0}
+.tick{flex:none;width:44px;height:44px;min-height:44px;border-radius:12px;border:2px solid var(--muted);background:var(--card);color:var(--accent-ink);font-size:calc(24px*var(--fs));font-weight:800;padding:0;line-height:1}
+.tick[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
+.list>li.got .iname{text-decoration:line-through;opacity:.7}
+.tag-un{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--warn-bg);color:var(--warn);font-size:calc(12px*var(--fs));font-weight:700;vertical-align:1px;text-decoration:none}
+.rm{flex:none;min-width:44px;min-height:44px;background:transparent;color:var(--muted);font-size:calc(20px*var(--fs));padding:0}
+.pair{border:1.5px dashed var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:calc(14.5px*var(--fs))}
+.pair b{font-weight:700}
+.pair .row{margin-top:8px;gap:8px;flex-wrap:wrap}
+.pair .chip{min-height:44px;font-size:calc(14px*var(--fs))}
+.sharebox .row{gap:8px;margin-top:10px}
+.sharebox .row button{flex:1}
+.pantry .in ul{margin-top:8px}
+.pantry li a{min-height:48px}
 </style>
 </head>
 <body>
@@ -266,12 +285,19 @@ html:root[data-look="barbershop"][data-alt]{--bg:#0e1830;--card:#16233f;--ink:#f
     </form>
   </section>
 
+  <div class="status hide" id="status" role="status" aria-live="polite"></div>
+
   <section class="card hide" id="sumCard" aria-live="polite">
     <div class="row between"><span class="small muted" id="leftLbl">Left to spend</span><button class="ghost small" id="editBudget" style="min-height:40px">Edit budget</button></div>
     <div class="big" id="left">$0.00</div>
     <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
     <div class="row between small"><span id="spent" class="muted"></span><span id="pct" class="money"></span></div>
     <div id="banner"></div>
+  </section>
+
+  <section class="card modecard hide" id="modeCard">
+    <div class="seg" id="modeSeg" role="group" aria-label="Mode"><button type="button" data-m="plan" aria-pressed="true">Plan list</button><button type="button" data-m="store" aria-pressed="false">In the store</button></div>
+    <p class="tiny muted" id="modeHint"></p>
   </section>
 
   <section class="card hide" id="addCard">
@@ -292,12 +318,34 @@ html:root[data-look="barbershop"][data-alt]{--bg:#0e1830;--card:#16233f;--ink:#f
 
   <section class="card hide" id="listCard">
     <div class="row between"><h2 style="margin:0">In your cart</h2><span class="badge" id="count">0</span></div>
+    <div id="pairs" style="margin-top:8px"></div>
     <ul class="list" id="items" style="margin-top:6px"></ul>
     <div class="row" style="margin-top:12px">
       <button class="primary grow" id="finish">Finish trip</button>
       <button class="danger" id="clear">Clear</button>
     </div>
   </section>
+
+  <section class="card hide" id="storeAdd">
+    <h2>Not on the list? Add it</h2>
+    <form id="storeForm" autocomplete="off">
+      <div class="addgrid">
+        <div class="full"><label class="lbl" for="uname">Item</label><input id="uname" placeholder="Name" enterkeyhint="next"></div>
+        <div><label class="lbl" for="uprice">Price</label><input id="uprice" inputmode="decimal" placeholder="0.00" enterkeyhint="done"></div>
+        <div style="align-self:end"><button class="primary block" type="submit" id="uadd">Add to cart</button></div>
+      </div>
+    </form>
+    <p class="tiny muted" style="margin:8px 0 0">It goes straight in the cart, counts toward your budget and is marked <b>unplanned</b>.</p>
+  </section>
+
+  <section class="card sharebox hide" id="shareCard">
+    <h2 style="margin-bottom:6px">Share this list</h2>
+    <p class="tiny muted" style="margin:0">Send the list and budget to a partner, sibling or kid. They get a readable list, plus a link that opens it in this app.</p>
+    <div class="row"><button class="primary" type="button" id="shareBtn">Share list</button><button class="ghost" type="button" id="copyLinkBtn">Copy link</button></div>
+    <p class="tiny muted" style="margin:10px 0 0" id="shareNote">This sends a <b>copy</b> of the list. It is not live sync: if you change your list later, the other person's copy does not change. No server is involved.</p>
+  </section>
+
+  <details class="card picks pantry" id="pantry"><summary><span>Pantry staples on Amazon<small>optional</small></span></summary><div class="in"><p class="tiny muted" style="margin:0">Searches for everyday staples. Each link opens an Amazon search in a new tab. Nothing here is needed to use the app. <span id="pantryAssoc"></span></p><ul id="pantryList"></ul></div></details>
 
   <section class="card hide" id="histCard">
     <h2>Last trips</h2>
@@ -434,7 +482,7 @@ function initTheme(){
 }
 // ---- Legal: Terms, Privacy, Do Not Sell. The link version has real pages; the single-file apps show the same text in a sheet. ----
 const LEGAL=null;
-const KITVER='1.5';
+const KITVER='1.6';
 // Help page: mailto buttons get the app, version and phone details filled in (nothing is sent until the person presses send)
 function fillHelp(root){
   const from=(new URLSearchParams(location.search).get('from'))||(typeof APP!=='undefined'&&APP!=='legal'&&APP!=='kit'?APP:'')||'unknown';
@@ -477,7 +525,7 @@ function holdRepeat(btn,fn){
 
 const K='pak-grocery-v1',QMAX=999;
 const S=store.get(K,null)||{};
-const st={budget:S.budget||0,items:Array.isArray(S.items)?S.items:[],started:S.started||0,cur:S.cur||'$',tax:+S.tax||0,hist:Array.isArray(S.hist)?S.hist:[]};
+const st={budget:S.budget||0,items:Array.isArray(S.items)?S.items:[],started:S.started||0,cur:S.cur||'$',tax:+S.tax||0,hist:Array.isArray(S.hist)?S.hist:[],mode:S.mode==='store'?'store':'plan',dis:Array.isArray(S.dis)?S.dis:[]};
 let qty=1;
 const save=()=>store.set(K,st);
 function parseMoney(v){v=String(v||'').trim().replace(/[^\d.,]/g,'');if(!v)return NaN;
@@ -485,7 +533,8 @@ function parseMoney(v){v=String(v||'').trim().replace(/[^\d.,]/g,'');if(!v)retur
   if(lc>ld){const dec=v.length-lc-1;v=dec<=2?v.replace(/\./g,'').replace(',','.'):v.replace(/,/g,'')}else{v=v.replace(/,/g,'')}
   const n=parseFloat(v);return isFinite(n)?Math.round(n*100):NaN}
 const fmt=c=>{const neg=c<0;c=Math.abs(Math.round(c));const s=(c/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});return (neg?'-':'')+st.cur+(st.cur.length>1?' ':'')+s};
-const subtotal=()=>st.items.reduce((a,i)=>a+i.price*i.qty,0);
+const counted=()=>st.mode==='store'?st.items.filter(i=>i.got):st.items;   // plan mode: everything on the list; store mode: only what is in the cart
+const subtotal=()=>counted().reduce((a,i)=>a+i.price*i.qty,0);
 const withTax=c=>Math.round(c*(1+st.tax/100));
 const total=()=>withTax(subtotal());
 const level=t=>!st.budget?'ok':t>st.budget?'over':t>=st.budget*0.8?'warn':'ok';
@@ -496,6 +545,12 @@ function render(){
   $('#startCard').classList.toggle('hide',has);
   ['#sumCard','#addCard'].forEach(s=>$(s).classList.toggle('hide',!has));
   $('#listCard').classList.toggle('hide',!has||!st.items.length);
+  const store=st.mode==='store';
+  ['#modeCard'].forEach(x=>$(x).classList.toggle('hide',!has));
+  $('#addCard').classList.toggle('hide',!has||store);$('#storeAdd').classList.toggle('hide',!has||!store);
+  $('#shareCard').classList.toggle('hide',!has||!st.items.length);
+  $$('#modeSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===st.mode));
+  $('#modeHint').textContent=store?'Tick each item as it goes in your cart. The total counts only what is ticked.':'Build your list and prices at home. Switch to "In the store" when you start shopping.';
   $('#histCard').classList.toggle('hide',!st.hist.length);
   if(st.started){const d=new Date(st.started);$('#sub').textContent='Trip started '+d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}else $('#sub').textContent='Know before you go over';
   if(has){
@@ -504,16 +559,30 @@ function render(){
     $('#leftLbl').textContent=left<0?'Over budget by':'Left to spend';
     $('#left').textContent=fmt(Math.abs(left));
     $('#barFill').style.width=Math.min(100,t/st.budget*100)+'%';
-    const n=st.items.reduce((a,i)=>a+i.qty,0);
-    $('#spent').textContent='Spent '+fmt(t)+' of '+fmt(st.budget)+(st.tax?' (incl. '+st.tax+'% tax)':'');
+    const n=counted().reduce((a,i)=>a+i.qty,0);
+    const todo=store?st.items.filter(i=>!i.got):[],todoC=todo.reduce((a,i)=>a+i.price*i.qty,0);
+    $('#spent').textContent=(store?'In cart ':'Spent ')+fmt(t)+' of '+fmt(st.budget)+(st.tax?' (incl. '+st.tax+'% tax)':'')+(store&&todo.length?' · '+todo.length+(todo.length===1?' item':' items')+' to find (about '+fmt(withTax(todoC))+')':'');
+    const stt=$('#status');stt.classList.remove('hide','ok','warn','over');stt.classList.add(lv);
+    stt.textContent=lv==='over'?'Over by '+fmt(-left):lv==='warn'?'Within budget, but close: '+fmt(left)+' left':"You're still within budget: "+fmt(left)+' left';
     $('#pct').textContent=p+'%';
     $('#banner').innerHTML=lv==='over'?'<div class="banner over">You are over budget. Take something out or raise the budget.</div>':lv==='warn'?'<div class="banner warn">Heads up: you have used '+p+'% of your budget.</div>':'';
-    $('#count').textContent=n+(n===1?' item':' items');
-  }
+    $('#count').textContent=store?n+' in cart':n+(n===1?' item':' items');
+  }else $('#status').classList.add('hide');
   const ul=$('#items');ul.innerHTML='';
   st.items.slice().reverse().forEach(i=>{
     const li=document.createElement('li');
-    li.innerHTML='<div class="grow"><div class="iname">'+esc(i.name)+'</div><div class="tiny muted">'+i.qty+' &times; '+esc(fmt(i.price))+'</div></div>'+
+    const un=i.unplanned?' <span class="tag-un">unplanned</span>':'';
+    if(store){
+      li.className=i.got?'got':'';
+      li.innerHTML='<button type="button" class="tick" data-a="tick" aria-pressed="'+!!i.got+'" aria-label="In cart: '+esc(i.name)+'">'+(i.got?'&#10003;':'')+'</button>'+
+        '<div class="grow"><div class="iname">'+esc(i.name)+'</div><div class="tiny muted">'+i.qty+' &times; '+esc(fmt(i.price))+un+'</div></div>'+
+        '<div class="money" style="min-width:64px;text-align:right">'+esc(fmt(i.price*i.qty))+'</div>'+
+        '<button type="button" class="rm" data-a="rm" aria-label="Remove '+esc(i.name)+'">&times;</button>';
+      li.querySelector('[data-a=tick]').onclick=()=>{i.got=!i.got;save();render();try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}};
+      li.querySelector('[data-a=rm]').onclick=()=>{const idx=st.items.findIndex(x=>x.id===i.id);if(idx<0)return;const it=st.items[idx];st.items.splice(idx,1);save();render();toast('Removed '+it.name,'Undo',()=>{st.items.splice(idx,0,it);save();render()})};
+      ul.appendChild(li);return;
+    }
+    li.innerHTML='<div class="grow"><div class="iname">'+esc(i.name)+'</div><div class="tiny muted">'+i.qty+' &times; '+esc(fmt(i.price))+un+'</div></div>'+
       '<div class="stepper sm"><button type="button" data-a="dec" aria-label="One less '+esc(i.name)+'">&minus;</button><input class="num" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" enterkeyhint="done" value="'+i.qty+'" aria-label="How many '+esc(i.name)+'"><button type="button" data-a="inc" aria-label="One more '+esc(i.name)+'">+</button></div>'+
       '<div class="money" style="min-width:64px;text-align:right">'+esc(fmt(i.price*i.qty))+'</div>';
     // holding - stops at 1 (only a tap takes the item out); holding + stops at 999
@@ -523,6 +592,7 @@ function render(){
     numField(li.querySelector('input.num'),{min:1,max:QMAX,get:cur,set:(n,typing)=>{if(typing)return;const it=st.items.find(x=>x.id===i.id);if(it&&it.qty!==n){it.qty=n;save();render()}}});
     ul.appendChild(li);
   });
+  renderPairs();
   renderHist();renderQuick();preview();
 }
 function changeQty(id,d){
@@ -581,15 +651,143 @@ holdRepeat($('#qPlus'),()=>{if(qty>=QMAX)return false;setQty(qty+1)});
 numField($('#qty'),{min:1,max:QMAX,get:()=>qty,set:setQty});
 $('#finish').onclick=()=>{
   if(!st.items.length)return;
-  st.hist.unshift({date:Date.now(),budget:st.budget,total:total(),count:st.items.reduce((a,i)=>a+i.qty,0),items:st.items.map(({name,price,qty})=>({name,price,qty}))});
-  st.hist=st.hist.slice(0,5);st.items=[];st.started=0;save();render();toast('Trip saved. Budget kept for next time.');
+  const done=counted();if(!done.length){toast('Nothing is ticked yet');return}
+  const left=st.items.length-done.length;if(left>0&&!confirm(left+(left===1?' item is':' items are')+' not ticked and will not be saved. Finish anyway?'))return;
+  st.hist.unshift({date:Date.now(),budget:st.budget,total:total(),count:done.reduce((a,i)=>a+i.qty,0),items:done.map(({name,price,qty})=>({name,price,qty}))});
+  st.hist=st.hist.slice(0,5);st.items=[];st.started=0;st.dis=[];save();render();toast('Trip saved. Budget kept for next time.');
 };
 $('#clear').onclick=()=>{if(!st.items.length)return;if(!confirm('Clear this trip? Items will not be saved.'))return;const old=st.items;st.items=[];st.started=0;save();render();toast('Trip cleared','Undo',()=>{st.items=old;save();render()})};
 $('#setBtn').onclick=()=>{const s=$('#settings');s.classList.toggle('hide');$('#cur').value=st.cur;$('#tax').value=st.tax||''};
 $('#cur').onchange=()=>{st.cur=$('#cur').value;save();render()};
 $('#tax').oninput=()=>{const v=parseFloat(String($('#tax').value).replace(',','.'));st.tax=isFinite(v)&&v>=0&&v<100?v:0;save();render()};
 $('#setDone').onclick=()=>$('#settings').classList.add('hide');
-initTheme();render();
+
+// ---- v1.6: In the store mode, unplanned items, pairing hints, share ----
+$$('#modeSeg button').forEach(b=>b.onclick=()=>{st.mode=b.dataset.m;save();render();if(st.mode==='store')window.scrollTo(0,0)});
+$('#storeForm').onsubmit=e=>{e.preventDefault();
+  const name=$('#uname').value.trim().slice(0,60),price=parseMoney($('#uprice').value);
+  if(!name){toast('Name the item first');$('#uname').focus();return}
+  if(isNaN(price)||price<=0){toast('Add the price');$('#uprice').focus();return}
+  const before=level(total());
+  st.items.push({id:uid(),name,price,qty:1,got:true,unplanned:true});
+  if(!st.started)st.started=Date.now();
+  save();$('#uname').value='';$('#uprice').value='';render();
+  const after=level(total());
+  if(after!==before&&after!=='ok'){toast(after==='over'?'Over budget now':Math.round(total()/st.budget*100)+'% of budget used');try{navigator.vibrate&&navigator.vibrate(after==='over'?[80,60,80]:60)}catch(e){}}
+  $('#uname').focus();
+};
+$('#uname').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#uprice').focus()}});
+$('#uname').addEventListener('change',()=>{const k=knownItems().get($('#uname').value.trim().toLowerCase());if(k&&!$('#uprice').value)$('#uprice').value=(k.price/100).toFixed(2)});
+
+// Pairing hints: a small local list, shown as a gentle suggestion, never added by itself.
+// [things you have (all of them), things that usually go with them (none of these on the list yet)]
+const PAIRS=[
+[['cheese','ham'],['tortillas','bread']],[['pasta'],['pasta sauce','parmesan']],[['spaghetti'],['pasta sauce','parmesan']],
+[['cereal'],['milk']],[['eggs'],['bread','bacon']],[['bacon'],['eggs','bread']],[['turkey','bread'],['lettuce','mustard']],
+[['tortillas'],['cheese','salsa']],[['tortilla chips'],['salsa','guacamole']],[['taco shells'],['ground beef','cheese']],
+[['ground beef'],['buns','pasta']],[['hot dogs'],['buns','mustard']],[['buns'],['ground beef','hot dogs']],
+[['peanut butter'],['jelly','bread']],[['jelly'],['peanut butter','bread']],[['coffee'],['milk','creamer']],[['tea'],['honey','lemon']],
+[['pancake mix'],['syrup','butter']],[['syrup'],['pancake mix','waffles']],[['lettuce','tomatoes'],['dressing','cucumber']],
+[['salad'],['dressing']],[['rice'],['beans','chicken']],[['chicken'],['rice','potatoes']],[['salmon'],['lemon','rice']],
+[['yogurt'],['granola','honey']],[['oats'],['bananas','milk']],[['pizza dough'],['pizza sauce','mozzarella']],
+[['mozzarella'],['tomatoes','basil']],[['flour','sugar'],['eggs','butter']],[['steak'],['potatoes','butter']],
+[['potatoes'],['butter','sour cream']],[['soup'],['crackers','bread']],[['wine'],['cheese','crackers']],[['beer'],['chips','pretzels']],
+[['ice cream'],['cones','sprinkles']],[['avocado'],['limes','tortilla chips']],[['cream cheese'],['bagels']],[['bagels'],['cream cheese']],
+[['lasagna'],['ricotta','mozzarella']],[['cookies'],['milk']],[['shampoo'],['conditioner']],[['diapers'],['wipes']],
+[['toothpaste'],['toothbrush','floss']],[['bread'],['butter','jam']]
+];
+const stem=w=>{w=w.replace(/ies$/,'y').replace(/(ch|sh|x|ss|o)es$/,'$1');return w.length>3&&/s$/.test(w)&&!/ss$/.test(w)?w.slice(0,-1):w};
+const words=t=>String(t).toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(Boolean).map(stem);
+const hasItem=term=>{const t=words(term);return st.items.some(i=>{const w=words(i.name);return t.every(x=>w.includes(x))})};
+function pairHints(){
+  const out=[];
+  PAIRS.forEach((p,n)=>{if(out.length>=2||st.dis.includes(n))return;
+    if(p[0].every(hasItem)&&!p[1].some(hasItem))out.push({n,have:p[0],need:p[1]})});
+  return out;
+}
+const joinAnd=(a,w)=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' '+w+' '+a[a.length-1];
+function renderPairs(){
+  const box=$('#pairs');box.innerHTML='';if(!st.budget)return;
+  pairHints().forEach(h=>{
+    const d=document.createElement('div');d.className='pair';
+    d.innerHTML='<div>You have <b>'+esc(joinAnd(h.have,'and'))+'</b> but no <b>'+esc(joinAnd(h.need,'or'))+'</b>. Add?</div><div class="row"></div>';
+    const row=d.querySelector('.row');
+    h.need.forEach(x=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent='+ '+x;b.onclick=()=>{
+      const st_=st.mode==='store',k=knownItems().get(x.toLowerCase());
+      $(st_?'#uname':'#iname').value=x;$(st_?'#uprice':'#iprice').value=k?(k.price/100).toFixed(2):'';if(!st_)preview();
+      st.dis.push(h.n);save();render();const f=$(st_?'#uprice':'#iprice');f.scrollIntoView({block:'center'});f.focus()};row.appendChild(b)});
+    const no=document.createElement('button');no.type='button';no.className='chip';no.textContent='Not now';no.onclick=()=>{st.dis.push(h.n);save();render()};row.appendChild(no);
+    box.appendChild(d);
+  });
+}
+
+// Pantry staples: optional Amazon SEARCH links (same tag as the other apps), closed by default
+const PANTRY=[['Rice and dried beans','long grain rice beans pantry','Cheap, filling, keeps for months'],['Pasta and sauce','pasta and pasta sauce bundle','Dinner in 15 minutes'],['Canned tomatoes','canned diced tomatoes','Soups, chilli and sauces'],['Olive oil','extra virgin olive oil','One bottle covers most cooking'],['Spice starter set','basic spice set cooking','Salt, pepper, garlic, paprika and more'],['Oats and cereal','rolled oats','Breakfast for the week'],['Peanut butter','peanut butter','A pantry classic']];
+$('#pantryAssoc').textContent=ASSOC;
+$('#pantryList').innerHTML=PANTRY.map(p=>'<li><a href="'+esc(amzUrl(p[1]))+'" target="_blank" rel="noopener sponsored nofollow"><span><b>'+esc(p[0])+'</b><i>'+esc(p[2])+'</i></span><em>Amazon &#8599;</em></a></li>').join('');
+
+// Share: a readable list (with prices and the budget) plus a link with the list inside it. No server.
+const b64u=u8=>{let s='';u8.forEach(c=>s+=String.fromCharCode(c));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const unb64u=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
+async function pipe(u8,Stream){const rs=new Response(new Blob([u8]).stream().pipeThrough(new Stream('deflate-raw')));return new Uint8Array(await rs.arrayBuffer())}
+function packList(){return JSON.stringify({v:1,b:st.budget,c:st.cur,t:st.tax,i:st.items.map(i=>[i.name,i.price,i.qty,i.got?1:0,i.unplanned?1:0])})}
+async function encodeList(){
+  const raw=new TextEncoder().encode(packList());let best='j.'+b64u(raw);
+  try{if(typeof CompressionStream==='function'){const z='z.'+b64u(await pipe(raw,CompressionStream));if(z.length<best.length)best=z}}catch(e){}
+  return best;
+}
+async function decodeList(code){
+  const kind=code.slice(0,2),body=code.slice(2);let u8=unb64u(body);
+  if(kind==='z.')u8=await pipe(u8,DecompressionStream);else if(kind!=='j.')throw new Error('bad');
+  return JSON.parse(new TextDecoder().decode(u8));
+}
+function cleanShared(o){
+  if(!o||o.v!==1||!Array.isArray(o.i))throw new Error('bad');
+  const b=Math.round(+o.b);if(!(b>0&&b<1e9))throw new Error('bad');
+  const items=o.i.slice(0,200).map(r=>({id:uid(),name:String(r[0]||'').trim().slice(0,60),price:Math.round(+r[1]),qty:Math.round(+r[2]),got:false,unplanned:!!r[4]})).filter(i=>i.name&&i.price>0&&i.price<1e9&&i.qty>=1&&i.qty<=QMAX);
+  if(!items.length)throw new Error('bad');
+  const cur=['$','€','£','¥','₹','₱','R$','kr','CHF'].includes(o.c)?o.c:'$',tax=+o.t>=0&&+o.t<100?+o.t:0;
+  return {b,items,cur,tax};
+}
+async function shareLink(){
+  if(location.protocol==='file:')return '';
+  return location.href.split('#')[0]+'#list='+await encodeList();
+}
+function shareText(link){
+  const L=['Grocery list'+(st.budget?' (budget '+fmt(st.budget)+')':'')];
+  st.items.forEach(i=>L.push((st.mode==='store'&&i.got?'[x] ':'[ ] ')+i.name+(i.qty>1?' x'+i.qty:'')+' - '+fmt(i.price*i.qty)+(i.unplanned?' (unplanned)':'')));
+  const sub=st.items.reduce((a,i)=>a+i.price*i.qty,0),tt=withTax(sub);
+  L.push('','Total '+fmt(tt)+(st.tax?' (incl. '+st.tax+'% tax)':'')+' of '+fmt(st.budget)+' budget: '+(tt>st.budget?'over by '+fmt(tt-st.budget):fmt(st.budget-tt)+' left'));
+  if(link)L.push('','Open this list in the app: '+link);
+  L.push('','This is a copy, not live sync.');
+  return L.join('\n');
+}
+$('#shareBtn').onclick=async()=>{
+  if(!st.items.length)return;
+  const link=await shareLink(),text=shareText(link);
+  if(navigator.share){
+    try{await navigator.share(link?{title:'Grocery list',text:shareText(''),url:link}:{title:'Grocery list',text});return}
+    catch(e){if(e&&e.name==='AbortError')return}
+  }
+  const ok=await copyText(text);toast(ok?'Copied. Paste it into a message.':'Could not copy. Select the list and copy it by hand.');
+};
+$('#copyLinkBtn').onclick=async()=>{
+  if(!st.items.length)return;
+  const link=await shareLink();
+  if(!link){const ok=await copyText(shareText(''));toast(ok?'Copied the list (links need the web version)':'Could not copy');return}
+  const ok=await copyText(link);toast(ok?'Link copied':'Could not copy');
+};
+async function checkImport(){
+  const m=/[#&]list=([A-Za-z0-9_.-]+)/.exec(location.hash||'');if(!m)return;
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}
+  let d;try{d=cleanShared(await decodeList(m[1]))}catch(e){toast('That shared list could not be opened');return}
+  const n=d.items.reduce((a,i)=>a+i.qty,0),sum=d.items.reduce((a,i)=>a+i.price*i.qty,0);
+  const keep={cur:st.cur};st.cur=d.cur;const lab=fmt(d.b),tot=fmt(sum);st.cur=keep.cur;
+  if(!confirm('Import this list?\n\n'+d.items.length+(d.items.length===1?' item':' items')+', total '+tot+', budget '+lab+'.\n\nThis replaces the list and budget on this phone.'))return;
+  st.budget=d.b;st.cur=d.cur;st.tax=d.tax;st.items=d.items;st.mode='plan';st.dis=[];st.started=Date.now();save();render();toast('List imported');
+}
+window.addEventListener('hashchange',checkImport);
+initTheme();render();checkImport();
 </script>
 <script>
 // Web (link) version only. v1.3: "All apps" button back to the start page, a visible offline status
