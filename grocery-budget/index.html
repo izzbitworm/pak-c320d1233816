@@ -471,7 +471,7 @@ function openLook(){
       +'<p class="tiny muted" style="margin:10px 0 0">The round ☀ ☾ button at the top switches any theme between light and dark.</p>'
       +'<h3>Font</h3><div class="look-row">'+FONTS.map(x=>'<button type="button" class="fo" data-font="'+x[0]+'"><b>Aa 123</b><span>'+x[1]+'</span></button>').join('')+'</div>'
       +'<h3>Text size</h3><div class="look-row">'+SIZES.map(x=>'<button type="button" class="sz" data-size="'+x[0]+'"><b style="font-size:'+x[2]+'px">A</b><span>'+x[1]+'</span></button>').join('')+'</div>'
-      +'<p class="tiny muted" style="margin:14px 0 10px">Saved on this phone. All 5 apps share the same look.</p><button type="button" class="ghost block" id="lookReset">Reset look</button>','#lookBtn');
+      +'<p class="tiny muted" style="margin:14px 0 10px">Saved on this phone. All 6 apps share the same look.</p><button type="button" class="ghost block" id="lookReset">Reset look</button>','#lookBtn');
     p.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
       if(t.classList.contains('sw'))setLook({theme:t.dataset.look});
       else if(t.classList.contains('fo'))setLook({font:t.dataset.font});
@@ -503,7 +503,7 @@ function initTheme(){
 }
 // ---- Legal: Terms, Privacy, Do Not Sell. The link version has real pages; the single-file apps show the same text in a sheet. ----
 const LEGAL=null;
-const KITVER='1.8';
+const KITVER='1.9';
 // Help page: mailto buttons get the app, version and phone details filled in (nothing is sent until the person presses send)
 function fillHelp(root){
   const from=(new URLSearchParams(location.search).get('from'))||(typeof APP!=='undefined'&&APP!=='legal'&&APP!=='kit'?APP:'')||'unknown';
@@ -553,7 +553,7 @@ function helloText(){const n=getName(),h=new Date().getHours(),g=h<5?'Hello':h<1
 function drawHello(){const e=$('#hello');if(!e)return;const n=getName();e.querySelector('.ht').textContent=helloText();const b=e.querySelector('button');b.textContent='✎';b.style.fontSize='1.15em';b.style.minWidth='44px';b.title=n?'Edit name':'Add your name';b.setAttribute('aria-label',n?'Change your name':'Add your name (optional)')}
 function openName(){
   const p=sheet('nameSheet','<div class="row between"><h2 id="nameSheetT">Your name</h2><button type="button" class="ghost" data-x id="nameX">Cancel</button></div>'
-    +'<p class="small muted" style="margin:6px 0 10px">Optional. It only greets you and goes on lists you share. Saved on this phone, and shared by all 5 apps in the Kit.</p>'
+    +'<p class="small muted" style="margin:6px 0 10px">Optional. It only greets you and goes on lists you share. Saved on this phone, and shared by all 6 apps in the Kit.</p>'
     +'<label class="lbl2" for="nameIn" style="display:block">Your name</label><input id="nameIn" maxlength="24" autocomplete="given-name" enterkeyhint="done" placeholder="e.g. Israel">'
     +'<div class="row" style="margin-top:12px;gap:8px"><button type="button" class="primary grow" id="nameSave">Save</button><button type="button" class="ghost" id="nameClear">Remove name</button></div>','#helloBtn');
   if(!p._wired){p._wired=1;
@@ -938,7 +938,7 @@ initTheme();render();renderMeals();checkImport();
   if(alone||!(ios||android)||(!force&&(store.get(KEY,0)||store.get('pak-tip-kit',0))))return;
   var share='<svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.2em;height:1.2em;vertical-align:-.25em"><path d="M12 15V3.5M7.5 7.5L12 3l4.5 4.5M6 11H5v9h14v-9h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var t=document.createElement('section');t.className='card';t.id='installTip';t.setAttribute('aria-label','Put the apps on your phone');
-  t.innerHTML='<h2>Put the apps on your phone</h2><p class="small" style="margin:0 0 8px"><b>Best:</b> tap <b>All apps</b> above and add <b>Pocket App Kit</b> once. All 5 apps live inside it.</p>'
+  t.innerHTML='<h2>Put the apps on your phone</h2><p class="small" style="margin:0 0 8px"><b>Best:</b> tap <b>All apps</b> above and add <b>Pocket App Kit</b> once. All 6 apps live inside it.</p>'
     +'<p class="small muted" style="margin:0 0 4px">Only want this one?</p><ol class="small" style="margin:0 0 12px;padding-left:1.4em">'
     +(ios?'<li>Tap <b>Share</b> '+share+' in Safari.</li><li>Tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li>'
          :'<li>Tap the <b>&#8942; menu</b> in Chrome.</li><li>Tap <b>Add to Home screen</b> (or <b>Install app</b>).</li><li>Tap <b>Add</b>.</li>')

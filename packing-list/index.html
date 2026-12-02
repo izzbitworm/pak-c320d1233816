@@ -252,6 +252,14 @@ html:root[data-look="barbershop"][data-alt]{--bg:#0e1830;--card:#16233f;--ink:#f
 .item.done .nm{text-decoration:line-through;color:var(--muted)}
 .item .q{margin-left:auto;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
 .item .x{min-width:40px;min-height:40px;background:transparent;color:var(--muted);font-size:calc(20px*var(--fs));padding:0}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dates label{display:block;font-size:calc(12.5px*var(--fs));color:var(--muted);margin:0 0 4px}
+input[type=date]{min-width:0;text-align:left;-webkit-appearance:none;appearance:none}
+html[data-size="xl"] .dates,html[data-size="huge"] .dates{grid-template-columns:1fr}
+.wx{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:6px 14px 10px;margin:0 0 12px;box-shadow:var(--shadow)}
+.wx a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;font-weight:700;color:var(--accent-strong);text-decoration:none;overflow-wrap:anywhere}
+.wx a:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.wx p{margin:0}
 .toggles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .toggles .chip{border-radius:12px}
 </style>
@@ -270,6 +278,10 @@ html:root[data-look="barbershop"][data-alt]{--bg:#0e1830;--card:#16233f;--ink:#f
       <div class="typegrid" id="types"></div>
       <label class="lbl2" for="days" style="display:block;margin-top:14px">How many days?</label>
       <div class="stepper" style="width:100%;justify-content:space-between"><button type="button" id="dMinus" aria-label="One day less (hold to go faster)">&minus;</button><input class="num" id="days" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" value="3" autocomplete="off" enterkeyhint="done"><button type="button" id="dPlus" aria-label="One day more (hold to go faster)">+</button></div>
+      <label class="lbl2" for="city" style="display:block;margin-top:14px">Where to? <span style="font-weight:400">(optional)</span></label>
+      <input id="city" maxlength="60" placeholder="City, e.g. Lisbon" autocomplete="off" enterkeyhint="done">
+      <div class="lbl2" id="datesL">Dates <span style="font-weight:400">(optional)</span></div>
+      <div class="dates" role="group" aria-labelledby="datesL"><div><label for="dFrom">From</label><input type="date" id="dFrom"></div><div><label for="dTo">To</label><input type="date" id="dTo"></div></div>
       <div class="lbl2">Weather</div>
       <div class="seg" id="weather"><button data-v="hot">Hot</button><button data-v="mild">Mild</button><button data-v="cold">Cold</button></div>
       <div class="lbl2">Also</div>
@@ -280,6 +292,7 @@ html:root[data-look="barbershop"][data-alt]{--bg:#0e1830;--card:#16233f;--ink:#f
   </section>
 
   <section id="listWrap" class="hide">
+    <div class="wx hide" id="wx"><a id="wxLink" href="#" target="_blank" rel="noopener noreferrer"></a><p class="tiny muted">Pick Hot / Mild / Cold above to match the forecast; your list updates.</p></div>
     <div class="card">
       <div class="row between"><b id="progTxt">0 of 0 packed</b><button class="ghost small" id="hideDone" style="min-height:40px">Hide packed</button></div>
       <div class="bar"><i id="progBar"></i></div>
@@ -415,7 +428,7 @@ function openLook(){
       +'<p class="tiny muted" style="margin:10px 0 0">The round ☀ ☾ button at the top switches any theme between light and dark.</p>'
       +'<h3>Font</h3><div class="look-row">'+FONTS.map(x=>'<button type="button" class="fo" data-font="'+x[0]+'"><b>Aa 123</b><span>'+x[1]+'</span></button>').join('')+'</div>'
       +'<h3>Text size</h3><div class="look-row">'+SIZES.map(x=>'<button type="button" class="sz" data-size="'+x[0]+'"><b style="font-size:'+x[2]+'px">A</b><span>'+x[1]+'</span></button>').join('')+'</div>'
-      +'<p class="tiny muted" style="margin:14px 0 10px">Saved on this phone. All 5 apps share the same look.</p><button type="button" class="ghost block" id="lookReset">Reset look</button>','#lookBtn');
+      +'<p class="tiny muted" style="margin:14px 0 10px">Saved on this phone. All 6 apps share the same look.</p><button type="button" class="ghost block" id="lookReset">Reset look</button>','#lookBtn');
     p.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
       if(t.classList.contains('sw'))setLook({theme:t.dataset.look});
       else if(t.classList.contains('fo'))setLook({font:t.dataset.font});
@@ -447,7 +460,7 @@ function initTheme(){
 }
 // ---- Legal: Terms, Privacy, Do Not Sell. The link version has real pages; the single-file apps show the same text in a sheet. ----
 const LEGAL=null;
-const KITVER='1.8';
+const KITVER='1.9';
 // Help page: mailto buttons get the app, version and phone details filled in (nothing is sent until the person presses send)
 function fillHelp(root){
   const from=(new URLSearchParams(location.search).get('from'))||(typeof APP!=='undefined'&&APP!=='legal'&&APP!=='kit'?APP:'')||'unknown';
@@ -497,7 +510,7 @@ function helloText(){const n=getName(),h=new Date().getHours(),g=h<5?'Hello':h<1
 function drawHello(){const e=$('#hello');if(!e)return;const n=getName();e.querySelector('.ht').textContent=helloText();const b=e.querySelector('button');b.textContent='✎';b.style.fontSize='1.15em';b.style.minWidth='44px';b.title=n?'Edit name':'Add your name';b.setAttribute('aria-label',n?'Change your name':'Add your name (optional)')}
 function openName(){
   const p=sheet('nameSheet','<div class="row between"><h2 id="nameSheetT">Your name</h2><button type="button" class="ghost" data-x id="nameX">Cancel</button></div>'
-    +'<p class="small muted" style="margin:6px 0 10px">Optional. It only greets you and goes on lists you share. Saved on this phone, and shared by all 5 apps in the Kit.</p>'
+    +'<p class="small muted" style="margin:6px 0 10px">Optional. It only greets you and goes on lists you share. Saved on this phone, and shared by all 6 apps in the Kit.</p>'
     +'<label class="lbl2" for="nameIn" style="display:block">Your name</label><input id="nameIn" maxlength="24" autocomplete="given-name" enterkeyhint="done" placeholder="e.g. Israel">'
     +'<div class="row" style="margin-top:12px;gap:8px"><button type="button" class="primary grow" id="nameSave">Save</button><button type="button" class="ghost" id="nameClear">Remove name</button></div>','#helloBtn');
   if(!p._wired){p._wired=1;
@@ -518,8 +531,15 @@ const TOG=[['rain','Rain likely'],['flying','Flying'],['abroad','Going abroad'],
 const PQ={'Rain jacket':'packable rain jacket','Hat, gloves and scarf':'winter hat gloves scarf set','Thermal base layers':'thermal base layer set','Ski socks':'ski socks','Snow boots':'snow boots','Swimsuit':'swimsuit','Sun hat':'wide brim sun hat','Sandals / flip-flops':'flip flops sandals','Comfortable walking shoes':'comfortable walking shoes','Trainers':'running shoes','Hiking boots':'hiking boots','Belt':'leather belt','Shampoo and conditioner (travel size)':'travel size shampoo conditioner','Hairbrush / comb':'travel hairbrush','Razor':'travel razor','Sunscreen':'sunscreen SPF 50','Lip balm':'lip balm SPF','Small first-aid kit':'travel first aid kit','Insect repellent':'insect repellent','After-sun lotion':'after sun aloe gel','Clear liquids bag (100 ml / 3.4 oz each)':'clear toiletry bag TSA approved','Power bank':'portable power bank','Headphones':'headphones','Plug adapter':'universal travel adapter','Book / e-reader':'e-reader','Headlamp / flashlight':'rechargeable headlamp','Beach towel':'quick dry beach towel','Sunglasses':'polarized sunglasses','Beach bag':'beach tote bag','Water bottle':'insulated water bottle','Goggles':'ski goggles','Hand warmers':'hand warmers','Helmet (or rent one)':'ski helmet','Tent with poles and pegs':'2 person camping tent','Sleeping bag':'sleeping bag','Sleeping pad':'camping sleeping pad','Camp stove and fuel':'camping stove','Lighter / matches':'waterproof matches lighter','Pots, plates and cutlery':'camping cookware set','Water bottle / filter':'water filter bottle','Cooler and food':'cooler','Camp chairs':'folding camp chair','Bin bags':'trash bags heavy duty','Multi-tool / knife':'multitool','Quick-dry towel':'quick dry camping towel','Day bag / backpack':'small daypack','Small umbrella':'compact travel umbrella','Slippers / indoor shoes':'house slippers','Wipes':'baby wipes travel pack','Car seat / booster':'booster car seat','Neck pillow':'memory foam neck pillow travel','Empty water bottle':'collapsible water bottle','Laundry bag for dirty clothes':'travel laundry bag','Kids medicine (fever, plasters)':'kids travel first aid kit','Notebook, pen and work papers':'notebook and pen set','Laptop and charger':'laptop sleeve case','Skincare / moisturiser':'travel size skincare set','Deodorant':'travel size deodorant','Glasses / contacts and case':'glasses case','Phone and charger':'phone charger cable','Wallet, cards and some cash':'travel wallet RFID','Passport holder / wallet':'passport holder wallet','Toys, books or tablet':'kids travel activity set','Blazer / suit':'travel garment bag','Underwear':'travel underwear quick dry','Shampoo and conditioner':'shampoo and conditioner set','Socks':'moisture wicking socks','Everyday socks':'cushioned crew socks','Casual tops':'mens women casual shirts','T-shirts / tops':'cotton t-shirts multipack','Shorts / skirts':'travel shorts quick dry','Light trousers':'lightweight travel pants','Trousers / jeans':'jeans','Pyjamas':'pajama set','Sweater / hoodie':'zip up hoodie','Warm coat':'warm winter coat','Light jacket':'lightweight packable jacket','Ski jacket and pants':'ski jacket and pants set','Workout clothes':'workout clothes set','Work outfits':'business casual work outfits','Dress shoes':'dress shoes','Toothbrush and toothpaste':'travel toothbrush and toothpaste kit','Body wash / soap':'travel size body wash','Medicines you take':'travel pill organizer','Kids clothes (a set per day + 2 spare)':'kids clothing sets','Kids pyjamas':'kids pajamas','Snacks':'travel snacks variety pack','Small gift for the hosts':'host gift set','Laundry bag for dirty clothes':'travel laundry bag'};
 const GOV={"Passport: check it's valid (6+ months left)":{u:'https://travel.state.gov/content/travel/en/passports.html',l:'Check status',n:'US State Department (travel.state.gov), a government site'}};
 const K='pak-packing-v1';
+const cleanCity=v=>typeof v==='string'?v.replace(/[<>]/g,'').replace(/\s+/g,' ').trim().slice(0,60):'';
+const cleanDate=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(Date.parse(v))?v:'';
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmtD=(v,yr)=>{const [y,m,d]=v.split('-').map(Number);return MON[m-1]+' '+d+(yr?', '+y:'')};
+const dateRange=(f,t)=>f&&t?fmtD(f)+' \u2013 '+fmtD(t,true):f?'from '+fmtD(f,true):t?'until '+fmtD(t,true):'';
+const tripInfo=o=>[o.city,dateRange(o.from,o.to)].filter(Boolean).join(' \u00b7 ');
+const wxUrl=c=>'https://www.google.com/search?q=weather+'+encodeURIComponent(c).replace(/%20/g,'+');
 const S=store.get(K,{})||{};
-const st={type:S.type||'city',days:S.days||3,weather:S.weather||'mild',tog:S.tog||{},made:!!S.made,done:S.done||{},custom:Array.isArray(S.custom)?S.custom:[],hideDone:!!S.hideDone,saved:Array.isArray(S.saved)?S.saved:[]};
+const st={type:S.type||'city',days:S.days||3,weather:S.weather||'mild',tog:S.tog||{},made:!!S.made,done:S.done||{},custom:Array.isArray(S.custom)?S.custom:[],hideDone:!!S.hideDone,saved:Array.isArray(S.saved)?S.saved:[],city:cleanCity(S.city),from:cleanDate(S.from),to:cleanDate(S.to)};
 const save=()=>store.set(K,st);
 
 function build(p){
@@ -596,11 +616,22 @@ function renderSetup(){
   const tg=$('#toggles');tg.innerHTML='';
   TOG.forEach(([v,l])=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=l;b.setAttribute('aria-pressed',!!st.tog[v]);b.onclick=()=>{st.tog[v]=!st.tog[v];save();renderSetup();if(st.made)renderList()};tg.appendChild(b)});
   const T=TYPES.find(x=>x[0]===st.type);
-  $('#setupSum').textContent=T[2]+' · '+st.days+(st.days===1?' day':' days')+' · '+st.weather+TOG.filter(x=>st.tog[x[0]]).map(x=>' · '+x[1].toLowerCase()).join('');
+  $('#setupSum').textContent=T[2]+' · '+st.days+(st.days===1?' day':' days')+' · '+st.weather+(tripInfo(st)?' · '+tripInfo(st):'')+TOG.filter(x=>st.tog[x[0]]).map(x=>' · '+x[1].toLowerCase()).join('');
+  if(document.activeElement!==$('#city'))$('#city').value=st.city;
+  $('#dFrom').value=st.from;$('#dTo').value=st.to;$('#dTo').min=st.from||'';
   const collapsed=st.made&&!st.editing;
   $('#setupBody').classList.toggle('hide',collapsed);$('#setupSum').classList.toggle('hide',!collapsed);$('#editTrip').classList.toggle('hide',!collapsed);
   $('#make').textContent=st.made?'Update my list':'Make my list';
 }
+function renderWx(){
+  const w=$('#wx'),on=st.made&&!!st.city;w.classList.toggle('hide',!on);if(!on)return;
+  const a=$('#wxLink');a.href=wxUrl(st.city);a.innerHTML='<span>See the forecast for '+esc(st.city)+'</span><span aria-hidden="true">&#8599;</span>';
+  a.setAttribute('aria-label','See the forecast for '+st.city+' (opens a web search in a new tab)');
+}
+$('#city').addEventListener('input',e=>{st.city=cleanCity(e.target.value);save();renderWx()});
+$('#city').addEventListener('change',()=>{renderSetup()});
+$('#dFrom').addEventListener('change',e=>{st.from=cleanDate(e.target.value);if(st.from&&st.to&&st.to<st.from)st.to=st.from;save();renderSetup();renderWx()});
+$('#dTo').addEventListener('change',e=>{st.to=cleanDate(e.target.value);if(st.from&&st.to&&st.to<st.from)st.to=st.from;save();renderSetup();renderWx()});
 const DMAX=60,setDays=(n,typing)=>{st.days=Math.min(DMAX,Math.max(1,n));save();if(!typing)$('#days').value=st.days;renderSetup();if(st.made)renderList()};
 holdRepeat($('#dMinus'),()=>{if(st.days<=1)return false;setDays(st.days-1)});
 holdRepeat($('#dPlus'),()=>{if(st.days>=DMAX)return false;setDays(st.days+1)});
@@ -609,7 +640,7 @@ $('#make').onclick=()=>{st.made=true;st.editing=false;save();renderSetup();rende
 $('#editTrip').onclick=()=>{st.editing=true;renderSetup()};
 
 function renderList(){
-  $('#listWrap').classList.toggle('hide',!st.made);if(!st.made)return;
+  $('#listWrap').classList.toggle('hide',!st.made);renderWx();if(!st.made)return;
   const L=current(),cats={};L.forEach(i=>(cats[i.cat]=cats[i.cat]||[]).push(i));
   const done=L.filter(i=>st.done[key(i)]).length;
   $('#progTxt').textContent=done+' of '+L.length+' packed';$('#progBar').style.width=(L.length?done/L.length*100:0)+'%';
@@ -635,10 +666,10 @@ $('#hideDone').onclick=()=>{st.hideDone=!st.hideDone;save();renderList()};
 $('#addForm').onsubmit=e=>{e.preventDefault();const v=$('#addIn').value.trim();if(!v)return;if(st.custom.some(x=>x.toLowerCase()===v.toLowerCase())){toast('Already on your list');return}st.custom.push(v);$('#addIn').value='';save();renderList();toast('Added to My items')};
 $('#untick').onclick=()=>{const old=st.done;st.done={};save();renderList();toast('All unticked','Undo',()=>{st.done=old;save();renderList()})};
 $('#saveList').onclick=()=>{const T=TYPES.find(x=>x[0]===st.type)[2];const n=prompt('Name this list',T+', '+st.days+' days');if(n==null)return;const name=n.trim()||T;
-  st.saved=st.saved.filter(s=>s.name!==name);st.saved.unshift({name,type:st.type,days:st.days,weather:st.weather,tog:Object.assign({},st.tog),custom:st.custom.slice()});st.saved=st.saved.slice(0,10);save();renderSaved();toast('List saved')};
+  st.saved=st.saved.filter(s=>s.name!==name);st.saved.unshift({name,type:st.type,days:st.days,weather:st.weather,tog:Object.assign({},st.tog),custom:st.custom.slice(),city:st.city,from:st.from,to:st.to});st.saved=st.saved.slice(0,10);save();renderSaved();toast('List saved')};
 function renderSaved(){const b=$('#savedBox');if(!st.saved.length){b.innerHTML='<p class="tiny muted" style="margin:0">Save a list to reuse it for your next trip (ticks start fresh).</p>';return}
-  b.innerHTML='';st.saved.forEach((s,i)=>{const r=document.createElement('div');r.className='row';r.style.marginTop='8px';r.innerHTML='<button class="ghost grow" style="justify-content:flex-start;text-align:left">'+esc(s.name)+'</button><button class="ghost icon" aria-label="Forget '+esc(s.name)+'">&times;</button>';
-    r.children[0].onclick=()=>{Object.assign(st,{type:s.type,days:s.days,weather:s.weather,tog:Object.assign({},s.tog),custom:s.custom.slice(),done:{},made:true,editing:false});save();renderSetup();renderList();window.scrollTo(0,0);toast('Loaded "'+s.name+'"')};
+  b.innerHTML='';st.saved.forEach((s,i)=>{const r=document.createElement('div');r.className='row';r.style.marginTop='8px';const inf=tripInfo({city:cleanCity(s.city),from:cleanDate(s.from),to:cleanDate(s.to)});r.innerHTML='<button class="ghost grow" style="display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;gap:0">'+esc(s.name)+(inf?'<small class="tiny muted" style="font-weight:400;overflow-wrap:anywhere">'+esc(inf)+'</small>':'')+'</button><button class="ghost icon" aria-label="Forget '+esc(s.name)+'">&times;</button>';
+    r.children[0].onclick=()=>{Object.assign(st,{type:s.type,days:s.days,weather:s.weather,tog:Object.assign({},s.tog),custom:s.custom.slice(),done:{},made:true,editing:false,city:cleanCity(s.city),from:cleanDate(s.from),to:cleanDate(s.to)});save();renderSetup();renderList();window.scrollTo(0,0);toast('Loaded "'+s.name+'"')};
     r.children[1].onclick=()=>{const old=st.saved.slice();st.saved.splice(i,1);save();renderSaved();toast('Removed','Undo',()=>{st.saved=old;save();renderSaved()})};b.appendChild(r)})}
 initTheme();renderSetup();renderList();
 </script>
@@ -710,7 +741,7 @@ initTheme();renderSetup();renderList();
   if(alone||!(ios||android)||(!force&&(store.get(KEY,0)||store.get('pak-tip-kit',0))))return;
   var share='<svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.2em;height:1.2em;vertical-align:-.25em"><path d="M12 15V3.5M7.5 7.5L12 3l4.5 4.5M6 11H5v9h14v-9h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var t=document.createElement('section');t.className='card';t.id='installTip';t.setAttribute('aria-label','Put the apps on your phone');
-  t.innerHTML='<h2>Put the apps on your phone</h2><p class="small" style="margin:0 0 8px"><b>Best:</b> tap <b>All apps</b> above and add <b>Pocket App Kit</b> once. All 5 apps live inside it.</p>'
+  t.innerHTML='<h2>Put the apps on your phone</h2><p class="small" style="margin:0 0 8px"><b>Best:</b> tap <b>All apps</b> above and add <b>Pocket App Kit</b> once. All 6 apps live inside it.</p>'
     +'<p class="small muted" style="margin:0 0 4px">Only want this one?</p><ol class="small" style="margin:0 0 12px;padding-left:1.4em">'
     +(ios?'<li>Tap <b>Share</b> '+share+' in Safari.</li><li>Tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li>'
          :'<li>Tap the <b>&#8942; menu</b> in Chrome.</li><li>Tap <b>Add to Home screen</b> (or <b>Install app</b>).</li><li>Tap <b>Add</b>.</li>')

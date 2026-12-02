@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pocket App Kit</title>
-<meta name="description" content="5 small apps in one: grocery budget, recipes, gift ideas, packing list, bill splitter.">
+<meta name="description" content="6 small apps in one: grocery budget, recipes, gift ideas, packing list, bill splitter, games.">
 <meta name="theme-color" content="#1d2433" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
@@ -261,38 +261,39 @@ html:not([data-alone]) .inapp{display:none}
 <body>
 <div class="wrap">
   <header class="top">
-    <div><h1>Pocket App Kit</h1><div class="sub">5 apps in one. Tap one to open it.</div></div>
+    <div><h1>Pocket App Kit</h1><div class="sub">6 apps in one. Tap one to open it.</div></div>
     <button class="themebtn" id="themeBtn"></button>
   </header>
   <div id="off" class="offst wait" role="status">Getting ready...</div>
-  <div class="card whatsnew hide" id="wn" role="status"><div class="row between"><b>Updated to v1.8</b><button type="button" class="ghost small" id="wnX" aria-label="Dismiss">Got it</button></div><ul><li>A &ldquo;Keep it on your phone&rdquo; card shows how to add the Kit to your home screen</li><li>Help: what to do if you deleted the app</li></ul><a href="help/#whatsnew" id="wnAll">See all changes</a></div>
-  <nav aria-label="The 5 apps">
+  <div class="card whatsnew hide" id="wn" role="status"><div class="row between"><b>Updated to v1.9</b><button type="button" class="ghost small" id="wnX" aria-label="Dismiss">Got it</button></div><ul><li>New app: Pocket Games (Memory Match, Tic-Tac-Toe, Word Scramble)</li><li>Packing List: add where you are going and your dates, and open the forecast</li></ul><a href="help/#whatsnew" id="wnAll">See all changes</a></div>
+  <nav aria-label="The 6 apps">
 <a class="app" href="grocery-budget/"><img src="grocery-budget/icon-180.png" alt="" width="64" height="64"><span><b>Grocery Budget</b><i>Set your budget, add items as you shop, and it warns you before you go over.</i></span><em aria-hidden="true">&rsaquo;</em></a>
 <a class="app" href="what-should-i-cook/"><img src="what-should-i-cook/icon-180.png" alt="" width="64" height="64"><span><b>What Should I Cook?</b><i>Tap what you have, get simple recipes you can make now.</i></span><em aria-hidden="true">&rsaquo;</em></a>
 <a class="app" href="gift-matchmaker/"><img src="gift-matchmaker/icon-180.png" alt="" width="64" height="64"><span><b>Gift Matchmaker</b><i>Four quick questions, five gift ideas.</i></span><em aria-hidden="true">&rsaquo;</em></a>
 <a class="app" href="packing-list/"><img src="packing-list/icon-180.png" alt="" width="64" height="64"><span><b>Packing List</b><i>Trip type, days and weather in, a checklist out.</i></span><em aria-hidden="true">&rsaquo;</em></a>
 <a class="app" href="bill-splitter/"><img src="bill-splitter/icon-180.png" alt="" width="64" height="64"><span><b>Bill Splitter</b><i>Who had what, plus tax and tip, split to the cent.</i></span><em aria-hidden="true">&rsaquo;</em></a>
+<a class="app" href="pocket-games/"><img src="pocket-games/icon-180.png" alt="" width="64" height="64"><span><b>Pocket Games</b><i>Memory Match, Tic-Tac-Toe and Word Scramble. Quick games, no ads.</i></span><em aria-hidden="true">&rsaquo;</em></a>
   </nav>
 
   <div class="inbrowser">
   <h2 class="sec">Put Pocket App Kit on your phone</h2>
   <div id="ios">
     <div class="step"><div class="n">1</div><div><b>Tap Share <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 7.5L12 3l4.5 4.5M6 11H5v9h14v-9h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></b><p>On this page, in Safari. It is the square with the arrow.</p></div></div>
-    <div class="step"><div class="n">2</div><div><b>Tap Add to Home Screen</b><p>Then tap Add. You get one icon, called Pocket Kit, with all 5 apps inside.</p></div></div>
+    <div class="step"><div class="n">2</div><div><b>Tap Add to Home Screen</b><p>Then tap Add. You get one icon, called Pocket Kit, with all 6 apps inside.</p></div></div>
     <div class="step"><div class="n">3</div><div><b>Open it from your home screen</b><p>Give it a moment until you see &ldquo;Ready &#10003;&rdquo;.</p></div></div>
   </div>
   <div id="android" class="hide">
     <div class="step"><div class="n">1</div><div><b>Tap the &#8942; menu</b><p>On this page, in Chrome. The three dots at the top.</p></div></div>
-    <div class="step"><div class="n">2</div><div><b>Tap Add to Home screen</b><p>It may say Install app. Then tap Add or Install. You get one icon, called Pocket Kit, with all 5 apps inside.</p></div></div>
+    <div class="step"><div class="n">2</div><div><b>Tap Add to Home screen</b><p>It may say Install app. Then tap Add or Install. You get one icon, called Pocket Kit, with all 6 apps inside.</p></div></div>
     <div class="step"><div class="n">3</div><div><b>Open it from your home screen</b><p>Give it a moment until you see &ldquo;Ready &#10003;&rdquo;.</p></div></div>
   </div>
-  <p class="note"><b>Add it once.</b> One icon holds all 5 apps.</p>
+  <p class="note"><b>Add it once.</b> One icon holds all 6 apps.</p>
   <p class="note" id="other">On Android? Use Chrome: tap the &#8942; menu, then Add to Home screen.</p>
   <p class="note">Want only one app on your home screen? Open that app first, then do the same steps there.</p>
   </div>
   <p class="note inapp">You are in the Pocket App Kit app. Every app has an <b>All apps</b> button at the top to come back here.</p>
-  <p class="note">Your lists and budgets are saved on your phone only. Nothing is sent anywhere. The <b>Look</b> you pick here is used by all 5 apps.</p>
-  <p class="foot">Pocket App Kit #1, version 1.8. Personal use only. Built with Claude.</p>
+  <p class="note">Your lists and budgets are saved on your phone only. Nothing is sent anywhere. The <b>Look</b> you pick here is used by all 6 apps.</p>
+  <p class="foot">Pocket App Kit #1, version 1.9. Personal use only. Built with Claude.</p>
   <p class="foot legal"><a data-legal="help" href="help/">Help</a> &middot; <a data-legal="terms" href="terms/">Terms of Use</a> &middot; <a data-legal="privacy" href="privacy/">Privacy Policy</a> &middot; <a data-legal="do-not-sell" href="do-not-sell/">Do Not Sell or Share My Personal Information</a></p>
 </div>
 <div id="toast" role="status"></div>
@@ -390,7 +391,7 @@ function openLook(){
       +'<p class="tiny muted" style="margin:10px 0 0">The round ☀ ☾ button at the top switches any theme between light and dark.</p>'
       +'<h3>Font</h3><div class="look-row">'+FONTS.map(x=>'<button type="button" class="fo" data-font="'+x[0]+'"><b>Aa 123</b><span>'+x[1]+'</span></button>').join('')+'</div>'
       +'<h3>Text size</h3><div class="look-row">'+SIZES.map(x=>'<button type="button" class="sz" data-size="'+x[0]+'"><b style="font-size:'+x[2]+'px">A</b><span>'+x[1]+'</span></button>').join('')+'</div>'
-      +'<p class="tiny muted" style="margin:14px 0 10px">Saved on this phone. All 5 apps share the same look.</p><button type="button" class="ghost block" id="lookReset">Reset look</button>','#lookBtn');
+      +'<p class="tiny muted" style="margin:14px 0 10px">Saved on this phone. All 6 apps share the same look.</p><button type="button" class="ghost block" id="lookReset">Reset look</button>','#lookBtn');
     p.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
       if(t.classList.contains('sw'))setLook({theme:t.dataset.look});
       else if(t.classList.contains('fo'))setLook({font:t.dataset.font});
@@ -422,7 +423,7 @@ function initTheme(){
 }
 // ---- Legal: Terms, Privacy, Do Not Sell. The link version has real pages; the single-file apps show the same text in a sheet. ----
 const LEGAL=null;
-const KITVER='1.8';
+const KITVER='1.9';
 // Help page: mailto buttons get the app, version and phone details filled in (nothing is sent until the person presses send)
 function fillHelp(root){
   const from=(new URLSearchParams(location.search).get('from'))||(typeof APP!=='undefined'&&APP!=='legal'&&APP!=='kit'?APP:'')||'unknown';
@@ -472,7 +473,7 @@ function helloText(){const n=getName(),h=new Date().getHours(),g=h<5?'Hello':h<1
 function drawHello(){const e=$('#hello');if(!e)return;const n=getName();e.querySelector('.ht').textContent=helloText();const b=e.querySelector('button');b.textContent='✎';b.style.fontSize='1.15em';b.style.minWidth='44px';b.title=n?'Edit name':'Add your name';b.setAttribute('aria-label',n?'Change your name':'Add your name (optional)')}
 function openName(){
   const p=sheet('nameSheet','<div class="row between"><h2 id="nameSheetT">Your name</h2><button type="button" class="ghost" data-x id="nameX">Cancel</button></div>'
-    +'<p class="small muted" style="margin:6px 0 10px">Optional. It only greets you and goes on lists you share. Saved on this phone, and shared by all 5 apps in the Kit.</p>'
+    +'<p class="small muted" style="margin:6px 0 10px">Optional. It only greets you and goes on lists you share. Saved on this phone, and shared by all 6 apps in the Kit.</p>'
     +'<label class="lbl2" for="nameIn" style="display:block">Your name</label><input id="nameIn" maxlength="24" autocomplete="given-name" enterkeyhint="done" placeholder="e.g. Israel">'
     +'<div class="row" style="margin-top:12px;gap:8px"><button type="button" class="primary grow" id="nameSave">Save</button><button type="button" class="ghost" id="nameClear">Remove name</button></div>','#helloBtn');
   if(!p._wired){p._wired=1;
@@ -565,7 +566,7 @@ initTheme();
   if(alone||!(ios||android)||(!force&&(store.get(KEY,0)||store.get('pak-tip-kit',0))))return;
   var share='<svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.2em;height:1.2em;vertical-align:-.25em"><path d="M12 15V3.5M7.5 7.5L12 3l4.5 4.5M6 11H5v9h14v-9h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var t=document.createElement('section');t.className='card';t.id='installTip';t.setAttribute('aria-label','Put the apps on your phone');
-  t.innerHTML='<h2>Put the apps on your phone</h2><p class="small" style="margin:0 0 8px"><b>Best:</b> tap <b>All apps</b> above and add <b>Pocket App Kit</b> once. All 5 apps live inside it.</p>'
+  t.innerHTML='<h2>Put the apps on your phone</h2><p class="small" style="margin:0 0 8px"><b>Best:</b> tap <b>All apps</b> above and add <b>Pocket App Kit</b> once. All 6 apps live inside it.</p>'
     +'<p class="small muted" style="margin:0 0 4px">Only want this one?</p><ol class="small" style="margin:0 0 12px;padding-left:1.4em">'
     +(ios?'<li>Tap <b>Share</b> '+share+' in Safari.</li><li>Tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li>'
          :'<li>Tap the <b>&#8942; menu</b> in Chrome.</li><li>Tap <b>Add to Home screen</b> (or <b>Install app</b>).</li><li>Tap <b>Add</b>.</li>')

@@ -1,7 +1,7 @@
 {
  "name": "Pocket App Kit",
  "short_name": "Pocket Kit",
- "description": "5 small apps in one: grocery budget, recipes, gift ideas, packing list, bill splitter.",
+ "description": "6 small apps in one: grocery budget, recipes, gift ideas, packing list, bill splitter, games.",
  "id": "./",
  "start_url": "./",
  "scope": "./",
