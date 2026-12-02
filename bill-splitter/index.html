@@ -454,7 +454,7 @@ function initTheme(){
 }
 // ---- Legal: Terms, Privacy, Do Not Sell. The link version has real pages; the single-file apps show the same text in a sheet. ----
 const LEGAL=null;
-const KITVER='1.7';
+const KITVER='1.8';
 // Help page: mailto buttons get the app, version and phone details filled in (nothing is sent until the person presses send)
 function fillHelp(root){
   const from=(new URLSearchParams(location.search).get('from'))||(typeof APP!=='undefined'&&APP!=='legal'&&APP!=='kit'?APP:'')||'unknown';
@@ -713,11 +713,23 @@ initTheme();render();
     // slow connection: say so instead of spinning silently
     setTimeout(function(){if(!done&&doc.getAttribute('data-offline')==='wait'&&el)el.textContent='Getting ready... keep the app open for a moment.'},15000);
   }else{set('none','');if(el)el.className='hide'}
-  if(kit||legal)return;
-  // ---- install tip (phones, in the browser only) ----
   var ua=navigator.userAgent||'',force=(/[?&]tip=(ios|android)/.exec(location.search)||[])[1];
   var ios=force==='ios'||(!force&&(/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)));
   var android=force==='android'||(!force&&/Android/.test(ua));
+  // ---- v1.8: "Keep it on your phone" card on the Kit start page (browser only, never in the home-screen app, never again once dismissed) ----
+  if(kit&&h&&!alone&&(ios||android)&&!store.get('pak-tip-kit',0)){
+    var sh='<svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.2em;height:1.2em;vertical-align:-.25em"><path d="M12 15V3.5M7.5 7.5L12 3l4.5 4.5M6 11H5v9h14v-9h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var ill='<svg viewBox="0 0 120 64" role="img" aria-label="Share button, then Add to Home Screen" style="width:100%;max-width:170px;height:auto;display:block;margin:6px 0 10px"><rect x="2" y="6" width="50" height="52" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M27 40V18M20 25l7-7 7 7M18 32h-2v14h22V32h-2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M58 32h14M68 27l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="78" y="14" width="40" height="36" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="87" y="21" width="22" height="22" rx="5" fill="currentColor" opacity=".18" stroke="currentColor" stroke-width="2"/><path d="M98 25v14M91 32h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+    var ac=document.createElement('section');ac.className='card';ac.id='a2hs';ac.setAttribute('aria-label','Keep it on your phone');
+    ac.innerHTML='<h2>Keep it on your phone</h2>'+(ios?ill+'<p class="small" style="margin:0 0 8px">Tap <b>Share</b> '+sh+' then <b>&lsquo;Add to Home Screen&rsquo;</b>.</p><p class="small muted" style="margin:0 0 10px">On Android (Chrome)? Tap the <b>&#8942;</b> menu, then <b>Add to Home screen</b>.</p>'
+      :'<p class="small" style="margin:0 0 10px">On Android (Chrome): tap the <b>&#8942;</b> menu, then <b>Add to Home screen</b>. On iPhone (Safari): tap <b>Share</b> '+sh+' then <b>&lsquo;Add to Home Screen&rsquo;</b>.</p>')
+      +'<button type="button" class="ghost" id="a2hsX">Got it</button>';
+    h.parentNode.insertBefore(ac,h.nextSibling);
+    $('#a2hsX').onclick=function(){store.set('pak-tip-kit',1);ac.remove()};
+    window.addEventListener('appinstalled',function(){store.set('pak-tip-kit',1);ac.remove()});
+  }
+  if(kit||legal)return;
+  // ---- install tip (phones, in the browser only) ----
   var KEY='pak-tip-'+APP;
   if(alone||!(ios||android)||(!force&&(store.get(KEY,0)||store.get('pak-tip-kit',0))))return;
   var share='<svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.2em;height:1.2em;vertical-align:-.25em"><path d="M12 15V3.5M7.5 7.5L12 3l4.5 4.5M6 11H5v9h14v-9h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
