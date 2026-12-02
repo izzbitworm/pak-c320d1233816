@@ -434,7 +434,7 @@ function getName(){const n=store.get(NAME_KEY,'');return typeof n==='string'?n.r
 function setName(v){const n=String(v||'').replace(/[<>]/g,'').replace(/\s+/g,' ').trim().slice(0,24);if(n)store.set(NAME_KEY,n);else{try{localStorage.removeItem(NAME_KEY)}catch(e){}}drawHello();return n}
 function ownerOf(thing){const n=getName();return n?n+"'s"+' '+thing:thing.charAt(0).toUpperCase()+thing.slice(1)}   // "Israel's grocery list" / "Grocery list"
 function helloText(){const n=getName(),h=new Date().getHours(),g=h<5?'Hello':h<12?'Good morning':h<18?'Good afternoon':'Good evening';return n?g+', '+n+' \u{1F44B}':'Hello \u{1F44B}'}
-function drawHello(){const e=$('#hello');if(!e)return;const n=getName();e.querySelector('.ht').textContent=helloText();const b=e.querySelector('button');b.textContent=n?'Change name':'Add your name';b.setAttribute('aria-label',n?'Change your name':'Add your name (optional)')}
+function drawHello(){const e=$('#hello');if(!e)return;const n=getName();e.querySelector('.ht').textContent=helloText();const b=e.querySelector('button');b.textContent='✎';b.style.fontSize='1.15em';b.style.minWidth='44px';b.title=n?'Edit name':'Add your name';b.setAttribute('aria-label',n?'Change your name':'Add your name (optional)')}
 function openName(){
   const p=sheet('nameSheet','<div class="row between"><h2 id="nameSheetT">Your name</h2><button type="button" class="ghost" data-x id="nameX">Cancel</button></div>'
     +'<p class="small muted" style="margin:6px 0 10px">Optional. It only greets you and goes on lists you share. Saved on this phone, and shared by all 5 apps in the Kit.</p>'
