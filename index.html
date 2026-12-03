@@ -265,14 +265,14 @@ html:not([data-alone]) .inapp{display:none}
     <button class="themebtn" id="themeBtn"></button>
   </header>
   <div id="off" class="offst wait" role="status">Getting ready...</div>
-  <div class="card whatsnew hide" id="wn" role="status"><div class="row between"><b>Updated to v1.9</b><button type="button" class="ghost small" id="wnX" aria-label="Dismiss">Got it</button></div><ul><li>New app: Pocket Games (Memory Match, Tic-Tac-Toe, Word Scramble)</li><li>Packing List: add where you are going and your dates, and open the forecast</li></ul><a href="help/#whatsnew" id="wnAll">See all changes</a></div>
+  <div class="card whatsnew hide" id="wn" role="status"><div class="row between"><b>Updated to v1.10</b><button type="button" class="ghost small" id="wnX" aria-label="Dismiss">Got it</button></div><ul><li>Pocket Games now has Chess: 2 players on one phone, or play the phone at Easy, Medium or Hard</li><li>Pocket Games (Memory Match, Tic-Tac-Toe, Word Scramble) and a forecast link in Packing List came in 1.9</li></ul><a href="help/#whatsnew" id="wnAll">See all changes</a></div>
   <nav aria-label="The 6 apps">
 <a class="app" href="grocery-budget/"><img src="grocery-budget/icon-180.png" alt="" width="64" height="64"><span><b>Grocery Budget</b><i>Set your budget, add items as you shop, and it warns you before you go over.</i></span><em aria-hidden="true">&rsaquo;</em></a>
 <a class="app" href="what-should-i-cook/"><img src="what-should-i-cook/icon-180.png" alt="" width="64" height="64"><span><b>What Should I Cook?</b><i>Tap what you have, get simple recipes you can make now.</i></span><em aria-hidden="true">&rsaquo;</em></a>
 <a class="app" href="gift-matchmaker/"><img src="gift-matchmaker/icon-180.png" alt="" width="64" height="64"><span><b>Gift Matchmaker</b><i>Four quick questions, five gift ideas.</i></span><em aria-hidden="true">&rsaquo;</em></a>
 <a class="app" href="packing-list/"><img src="packing-list/icon-180.png" alt="" width="64" height="64"><span><b>Packing List</b><i>Trip type, days and weather in, a checklist out.</i></span><em aria-hidden="true">&rsaquo;</em></a>
 <a class="app" href="bill-splitter/"><img src="bill-splitter/icon-180.png" alt="" width="64" height="64"><span><b>Bill Splitter</b><i>Who had what, plus tax and tip, split to the cent.</i></span><em aria-hidden="true">&rsaquo;</em></a>
-<a class="app" href="pocket-games/"><img src="pocket-games/icon-180.png" alt="" width="64" height="64"><span><b>Pocket Games</b><i>Memory Match, Tic-Tac-Toe and Word Scramble. Quick games, no ads.</i></span><em aria-hidden="true">&rsaquo;</em></a>
+<a class="app" href="pocket-games/"><img src="pocket-games/icon-180.png" alt="" width="64" height="64"><span><b>Pocket Games</b><i>Memory Match, Tic-Tac-Toe, Word Scramble and Chess. Quick games, no ads.</i></span><em aria-hidden="true">&rsaquo;</em></a>
   </nav>
 
   <div class="inbrowser">
@@ -293,7 +293,7 @@ html:not([data-alone]) .inapp{display:none}
   </div>
   <p class="note inapp">You are in the Pocket App Kit app. Every app has an <b>All apps</b> button at the top to come back here.</p>
   <p class="note">Your lists and budgets are saved on your phone only. Nothing is sent anywhere. The <b>Look</b> you pick here is used by all 6 apps.</p>
-  <p class="foot">Pocket App Kit #1, version 1.9. Personal use only. Built with Claude.</p>
+  <p class="foot">Pocket App Kit #1, version 1.10. Personal use only. Built with Claude.</p>
   <p class="foot legal"><a data-legal="help" href="help/">Help</a> &middot; <a data-legal="terms" href="terms/">Terms of Use</a> &middot; <a data-legal="privacy" href="privacy/">Privacy Policy</a> &middot; <a data-legal="do-not-sell" href="do-not-sell/">Do Not Sell or Share My Personal Information</a></p>
 </div>
 <div id="toast" role="status"></div>
@@ -423,7 +423,7 @@ function initTheme(){
 }
 // ---- Legal: Terms, Privacy, Do Not Sell. The link version has real pages; the single-file apps show the same text in a sheet. ----
 const LEGAL=null;
-const KITVER='1.9';
+const KITVER='1.10';
 // Help page: mailto buttons get the app, version and phone details filled in (nothing is sent until the person presses send)
 function fillHelp(root){
   const from=(new URLSearchParams(location.search).get('from'))||(typeof APP!=='undefined'&&APP!=='legal'&&APP!=='kit'?APP:'')||'unknown';

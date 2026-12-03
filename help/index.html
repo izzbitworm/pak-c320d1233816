@@ -271,6 +271,7 @@ html:root[data-look="barbershop"][data-alt]{--bg:#0e1830;--card:#16233f;--ink:#f
 <h3>Refunds</h3>
 <p>Not happy? Ask within 14 days of buying for a full refund, no questions asked. Refunds go back through Payhip to your original payment method.</p>
 <h3 id="whatsnew">What's new</h3>
+<p><b>1.10</b>: Pocket Games now has Chess. Play 2 players on one phone, or play the phone at Easy, Medium or Hard. Full rules (castling, en passant, promotion, check and checkmate, draws), a move list, undo, and your record against the phone. Your game is saved if you close the app.</p>
 <p><b>1.9</b>: a new app, Pocket Games, with Memory Match, Tic-Tac-Toe (2 players or against the phone) and Word Scramble in English and Spanish. Packing List now has optional Where to? and Dates fields and a link to look up the forecast.</p>
 <p><b>1.8</b>: a "Keep it on your phone" card that shows how to add the Kit to your home screen (once, and you can dismiss it), and this help line for anyone who deleted the app.</p>
 <p><b>1.7</b>: an optional "Your name" greeting in all 5 apps, your name and a friendly invite on shared lists, an Amazon link on every packable item in Packing List (plus a real passport status link), Packing tips with drawings, Meal ideas in Grocery Budget and What Should I Cook, and one slim Travel Bliss banner at the bottom of Packing List.</p>
@@ -413,7 +414,7 @@ function initTheme(){
 }
 // ---- Legal: Terms, Privacy, Do Not Sell. The link version has real pages; the single-file apps show the same text in a sheet. ----
 const LEGAL=null;
-const KITVER='1.9';
+const KITVER='1.10';
 // Help page: mailto buttons get the app, version and phone details filled in (nothing is sent until the person presses send)
 function fillHelp(root){
   const from=(new URLSearchParams(location.search).get('from'))||(typeof APP!=='undefined'&&APP!=='legal'&&APP!=='kit'?APP:'')||'unknown';

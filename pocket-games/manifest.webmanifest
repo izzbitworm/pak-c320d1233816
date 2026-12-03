@@ -1,7 +1,7 @@
 {
  "name": "Pocket Games",
  "short_name": "Games",
- "description": "Memory Match, Tic-Tac-Toe and Word Scramble. Quick games, no ads.",
+ "description": "Memory Match, Tic-Tac-Toe, Word Scramble and Chess. Quick games, no ads.",
  "id": "./",
  "start_url": "./",
  "scope": "./",
