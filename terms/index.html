@@ -241,6 +241,85 @@ html:root[data-look="barbershop"][data-alt]{--bg:#0e1830;--card:#16233f;--ink:#f
 </style>
 </head>
 <body>
+<script>
+// v1.8 license gate (hosted Kit only; built in only with LICENSE=on). Self-contained: runs right after <body>, before the app.
+// Saved in localStorage 'pak-lic' = {k:key, d:device id, t:signed token, c:last good check (ms), a:last attempt (ms)}.
+// Offline rule: a saved token always works, forever. A re-check runs silently at most every 30 days, at most once a day,
+// and only a clear "disabled/invalid" answer from the Worker locks the app. Network trouble never does.
+(function(){
+  var URL_='https://pak-license.barraganenterprisesstudio.workers.dev',BUY='https://payhip.com/b/D94mq',KEY='pak-lic',DEV='pak-dev',DAY=864e5,doc=document.documentElement;
+  if(doc.getAttribute('data-app')==='legal')return;            // Terms, Privacy and Help stay readable so people can find help
+  var root=doc.getAttribute('data-app')==='kit'?'':'../',helpUrl=root+'help/';
+  var mem={};
+  function get(k){try{var v=localStorage.getItem(k);return v==null?null:JSON.parse(v)}catch(e){return mem[k]||null}}
+  function set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  function del(k){delete mem[k];try{localStorage.removeItem(k)}catch(e){}}
+  function devId(){var d=get(DEV);if(typeof d==='string'&&d.length>=16)return d;
+    d=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'d-'+Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);set(DEV,d);return d}
+  function post(path,body,ms){var ctl=window.AbortController?new AbortController():null,t=setTimeout(function(){if(ctl)ctl.abort()},ms||15000);
+    return fetch(URL_+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:ctl?ctl.signal:undefined})
+      .then(function(r){clearTimeout(t);return r.json()},function(e){clearTimeout(t);throw e})}
+  var lic=get(KEY);
+  if(lic&&lic.t){   // activated: silent re-check, never blocks, never locks on network trouble
+    var now=Date.now();
+    if(navigator.onLine!==false&&now-(lic.c||0)>30*DAY&&now-(lic.a||0)>DAY){
+      lic.a=now;set(KEY,lic);
+      post('/check',{key:lic.k,device:lic.d,token:lic.t},8000).then(function(r){
+        if(r&&r.ok){lic.c=Date.now();set(KEY,lic)}
+        else if(r&&(r.reason==='disabled'||r.reason==='invalid')){del(KEY);location.reload()}
+      },function(){});
+    }
+    return;
+  }
+  // ---- locked: show the key screen ----
+  doc.classList.add('lic-lock');
+  var st=document.createElement('style');
+  st.textContent='html.lic-lock .wrap,html.lic-lock #toast{display:none!important}#lic{position:fixed;inset:0;z-index:99999;overflow:auto;background:var(--bg,#f6f7f9);color:var(--ink,#161a22);font:17px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;padding:calc(env(safe-area-inset-top) + 24px) 16px calc(env(safe-area-inset-bottom) + 24px)}'
+   +'#lic .box{max-width:460px;margin:0 auto;text-align:center}#lic .logo{width:84px;height:84px;margin:8px auto 14px;display:block}#lic h1{font-size:calc(26px*var(--fs));margin:0 0 6px}#lic p{margin:8px 0;color:var(--muted,#566074)}'
+   +'#lic input{box-sizing:border-box;width:100%;min-height:52px;margin:14px 0 10px;padding:0 14px;font:inherit;font-size:calc(18px*var(--fs));text-align:center;letter-spacing:.04em;border:2px solid var(--line,#d5dae3);border-radius:12px;background:var(--card,#fff);color:inherit}'
+   +'#lic button.go{width:100%;min-height:52px;border:0;border-radius:12px;font:inherit;font-weight:700;background:#111;color:#fff;cursor:pointer}#lic button.go:disabled{opacity:.6}'
+   +'#lic .links{display:flex;gap:10px;margin-top:18px}#lic .links a,#lic .links button{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--line,#d5dae3);border-radius:12px;background:transparent;color:inherit;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}'
+   +'#lic .msg{min-height:1.4em;color:#b3261e;font-weight:600}#lic .small{font-size:calc(15px*var(--fs))}#lic a.t{color:inherit;text-decoration:underline}#lic [hidden]{display:none!important}'
+   +'@media (prefers-color-scheme:dark){#lic .logo{outline:1px solid #444;border-radius:22px}#lic button.go{background:#fff;color:#111}#lic .msg{color:#ff8a80}}';
+  document.head.appendChild(st);
+  // black/white P logo (same mark as the Kit icon)
+  var logo='<svg class="logo" viewBox="0 0 100 100" role="img" aria-label="Pocket App Kit"><rect width="100" height="100" rx="22" fill="#000"/><rect x="22.0" y="10.0" width="17.5" height="17.5" rx="4" fill="#fff"/><rect x="42.5" y="10.0" width="17.5" height="17.5" rx="4" fill="#fff"/><rect x="63.0" y="10.0" width="17.5" height="17.5" rx="4" fill="#fff"/><rect x="22.0" y="30.5" width="17.5" height="17.5" rx="4" fill="#fff"/><rect x="63.0" y="30.5" width="17.5" height="17.5" rx="4" fill="#fff"/><rect x="22.0" y="51.0" width="17.5" height="17.5" rx="4" fill="#fff"/><rect x="42.5" y="51.0" width="17.5" height="17.5" rx="4" fill="#fff"/><rect x="63.0" y="51.0" width="17.5" height="17.5" rx="4" fill="#fff"/><rect x="22.0" y="71.5" width="17.5" height="17.5" rx="4" fill="#fff"/></svg>';
+  var shared=/^#list=/.test(location.hash),PEND='pak-pend';
+  // keep a shared list link for after activation, and stop the app behind the screen from importing it now
+  if(shared){try{sessionStorage.setItem(PEND,location.hash);history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+  else{try{var pe=sessionStorage.getItem(PEND);if(pe&&/^#list=/.test(pe))shared=true}catch(e){}}
+  var d=document.createElement('div');d.id='lic';d.setAttribute('role','dialog');d.setAttribute('aria-label','Enter your license key');
+  d.innerHTML='<div class="box">'+logo+'<h1>Pocket App Kit</h1>'
+   +(shared?'<p><b>Someone shared a list with you.</b> To open it, activate your own copy of the Kit below.</p>':'')
+   +'<p>Enter your license key (it\'s in your Payhip receipt email)</p>'
+   +'<form id="licF" autocomplete="off"><input id="licK" type="text" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="License key" placeholder="XXXXX-XXXXX-XXXXX-XXXXX"><div class="msg" id="licM" role="alert"></div><button class="go" id="licGo" type="submit">Activate</button></form>'
+   +'<div class="links"><button type="button" id="licW">Where\'s my key?</button><a href="'+BUY+'" target="_blank" rel="noopener">'+(shared?'Get your own kit':'Get the kit')+'</a></div>'
+   +'<p class="small" id="licWhere" hidden>Open the email Payhip sent when you bought the Kit (search your inbox for &ldquo;Payhip&rdquo; or &ldquo;Pocket App Kit&rdquo;; check spam too). The key looks like XXXXX-XXXXX-XXXXX-XXXXX. Still can\'t find it? <a class="t" href="'+helpUrl+'">Contact us</a>.</p>'
+   +'<p class="small">Deleted the app? Open your Payhip receipt email and tap the link again, or follow @pilarpocketapps.</p>'
+   +'<p class="small">Your lists and budgets stay on your phone. We only check the key.</p></div>';
+  document.body.appendChild(d);
+  var F=d.querySelector('#licF'),K=d.querySelector('#licK'),M=d.querySelector('#licM'),G=d.querySelector('#licGo');
+  d.querySelector('#licW').onclick=function(){var w=d.querySelector('#licWhere');w.hidden=!w.hidden};
+  function msg(html){M.innerHTML=html}
+  F.onsubmit=function(e){e.preventDefault();
+    var key=K.value.trim();if(key.length<8){msg('Please paste the key from your receipt email.');return}
+    G.disabled=true;G.textContent='Checking...';msg('');
+    var dev=devId();
+    post('/activate',{key:key,device:dev}).then(function(r){
+      if(r&&r.ok&&r.token){set(KEY,{k:key,d:dev,t:r.token,c:Date.now(),a:Date.now()});
+        try{var pd=sessionStorage.getItem(PEND);sessionStorage.removeItem(PEND);if(pd)history.replaceState(null,'',location.pathname+location.search+pd)}catch(e){}
+        location.reload();return}
+      G.disabled=false;G.textContent='Activate';
+      var why=r&&r.reason,help='<a class="t" href="'+helpUrl+'">Contact us</a>';
+      if(why==='limit')msg('This key is already active on 3 devices. Need help? '+help+'. Or get your own kit: <a class="t" href="'+BUY+'" target="_blank" rel="noopener">'+BUY.replace(/^https?:\/\//,'')+'</a>');
+      else if(why==='disabled')msg('This key has been refunded or turned off. Need help? '+help+'.');
+      else if(why==='invalid')msg('We could not find that key. Check it against your receipt email, or '+help+'.');
+      else msg('Could not check the key right now. Please try again in a minute.');
+    },function(){G.disabled=false;G.textContent='Activate';msg('No connection. Connect to the internet to activate (you only need to do this once).')});
+  };
+  setTimeout(function(){try{K.focus({preventScroll:true})}catch(e){}},50);
+})();
+</script>
 <div class="wrap">
   <header class="top">
     <div><h1>Terms of Use</h1><div class="sub">Pocket App Kit</div></div>
