@@ -334,6 +334,19 @@ html[data-size="xl"] .names,html[data-size="huge"] .names,html[data-size="huge"]
   function post(path,body,ms){var ctl=window.AbortController?new AbortController():null,t=setTimeout(function(){if(ctl)ctl.abort()},ms||15000);
     return fetch(URL_+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:ctl?ctl.signal:undefined})
       .then(function(r){clearTimeout(t);return r.json()},function(e){clearTimeout(t);throw e})}
+  // v1.11: key helpers. A Payhip key looks like XXXXX-XXXXX-XXXXX-XXXXX.
+  var KEYRE=/[A-Z0-9]{5}-[A-Z0-9]{5}-[A-Z0-9]{5}-[A-Z0-9]{5}|[A-Z0-9]{20}/;
+  function fmt(v){v=String(v||'').toUpperCase().replace(/[^A-Z0-9-]/g,'');
+    if(v.indexOf('-')<0&&v.length>5){v=v.slice(0,20).replace(/(.{5})(?=.)/g,'$1-')}return v}
+  function findKey(t){var m=KEYRE.exec(String(t||'').toUpperCase());return m?fmt(m[0]):null}
+  // key in the address: ?key=... or #key=... (from the receipt / download page link). Read it, then remove it from the address bar.
+  var urlKey=null;
+  try{var L=location,qm=/[?&]key=([^&#]*)/.exec(L.search),hm=/[#&]key=([^&]*)/.exec(L.hash);
+    var raw=qm?qm[1]:hm?hm[1]:null;
+    if(raw!=null){try{raw=decodeURIComponent(raw)}catch(e){}urlKey=findKey(raw)||(fmt(raw).length>=8?fmt(raw):null);
+      var sp=L.search.replace(/([?&])key=[^&]*(&|$)/,function(m,a,b){return b?a:''}).replace(/[?&]$/,'');
+      var hs=L.hash.replace(/([#&])key=[^&]*(&|$)/,function(m,a,b){return b?a:''}).replace(/^#?&?$/,'').replace(/[#&]$/,'');
+      history.replaceState(null,'',L.pathname+sp+hs)}}catch(e){}
   var lic=get(KEY);
   if(lic&&lic.t){   // activated: silent re-check, never blocks, never locks on network trouble
     var now=Date.now();
@@ -367,7 +380,8 @@ html[data-size="xl"] .names,html[data-size="huge"] .names,html[data-size="huge"]
   d.innerHTML='<div class="box">'+logo+'<h1>Pocket App Kit</h1>'
    +(shared?'<p><b>Someone shared a list with you.</b> To open it, activate your own copy of the Kit below.</p>':'')
    +'<p>Enter your license key (it\'s in your Payhip receipt email)</p>'
-   +'<form id="licF" autocomplete="off"><input id="licK" type="text" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="License key" placeholder="XXXXX-XXXXX-XXXXX-XXXXX"><div class="msg" id="licM" role="alert"></div><button class="go" id="licGo" type="submit">Activate</button></form>'
+   +'<button class="go" id="licP" type="button" style="margin-top:10px">Paste my key</button><p class="small" style="margin:6px 0 0">Copy the key from your Payhip page or email first, then tap this.</p>'
+   +'<form id="licF" autocomplete="off"><input id="licK" type="text" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="License key" placeholder="Or type it here: XXXXX-XXXXX-XXXXX-XXXXX"><div class="msg" id="licM" role="alert"></div><button class="go" id="licGo" type="submit">Activate</button></form>'
    +'<div class="links"><button type="button" id="licW">Where\'s my key?</button><a href="'+BUY+'" target="_blank" rel="noopener">'+(shared?'Get your own kit':'Get the kit')+'</a></div>'
    +'<p class="small" id="licWhere" hidden>Open the email Payhip sent when you bought the Kit (search your inbox for &ldquo;Payhip&rdquo; or &ldquo;Pocket App Kit&rdquo;; check spam too). The key looks like XXXXX-XXXXX-XXXXX-XXXXX. Still can\'t find it? <a class="t" href="'+helpUrl+'">Contact us</a>.</p>'
    +'<p class="small">Deleted the app? Open your Payhip receipt email and tap the link again, or follow @pilarpocketapps.</p>'
@@ -376,23 +390,36 @@ html[data-size="xl"] .names,html[data-size="huge"] .names,html[data-size="huge"]
   var F=d.querySelector('#licF'),K=d.querySelector('#licK'),M=d.querySelector('#licM'),G=d.querySelector('#licGo');
   d.querySelector('#licW').onclick=function(){var w=d.querySelector('#licWhere');w.hidden=!w.hidden};
   function msg(html){M.innerHTML=html}
-  F.onsubmit=function(e){e.preventDefault();
-    var key=K.value.trim();if(key.length<8){msg('Please paste the key from your receipt email.');return}
-    G.disabled=true;G.textContent='Checking...';msg('');
+  K.addEventListener('input',function(){var f=fmt(K.value);if(f!==K.value)K.value=f});
+  var P=d.querySelector('#licP');
+  P.onclick=function(){
+    var cb=navigator.clipboard;
+    if(!cb||!cb.readText){msg('Your phone would not let us paste. Press and hold the box below, tap Paste, then tap Activate.');K.focus();return}
+    cb.readText().then(function(t){var k=findKey(t);
+      if(k){K.value=k;go()}
+      else{K.value=fmt(t).slice(0,24);msg('That does not look like a key. Copy the key from your Payhip page or email, then tap Paste again.')}
+    },function(){msg('Your phone would not let us paste. Press and hold the box below, tap Paste, then tap Activate.');K.focus()});
+  };
+  F.onsubmit=function(e){e.preventDefault();go()};
+  function go(){
+    var key=fmt(K.value).replace(/^-+|-+$/g,'');K.value=key;if(key.length<8){msg('Please paste the key from your receipt email.');return}
+    G.disabled=true;P.disabled=true;G.textContent='Checking...';msg('');
     var dev=devId();
     post('/activate',{key:key,device:dev}).then(function(r){
       if(r&&r.ok&&r.token){set(KEY,{k:key,d:dev,t:r.token,c:Date.now(),a:Date.now()});
+        try{sessionStorage.setItem('pak-fresh','1')}catch(e){}
         try{var pd=sessionStorage.getItem(PEND);sessionStorage.removeItem(PEND);if(pd)history.replaceState(null,'',location.pathname+location.search+pd)}catch(e){}
         location.reload();return}
-      G.disabled=false;G.textContent='Activate';
+      G.disabled=false;P.disabled=false;G.textContent='Activate';
       var why=r&&r.reason,help='<a class="t" href="'+helpUrl+'">Contact us</a>';
       if(why==='limit')msg('This key is already active on 3 devices. Need help? '+help+'. Or get your own kit: <a class="t" href="'+BUY+'" target="_blank" rel="noopener">'+BUY.replace(/^https?:\/\//,'')+'</a>');
       else if(why==='disabled')msg('This key has been refunded or turned off. Need help? '+help+'.');
       else if(why==='invalid')msg('We could not find that key. Check it against your receipt email, or '+help+'.');
       else msg('Could not check the key right now. Please try again in a minute.');
-    },function(){G.disabled=false;G.textContent='Activate';msg('No connection. Connect to the internet to activate (you only need to do this once).')});
-  };
-  setTimeout(function(){try{K.focus({preventScroll:true})}catch(e){}},50);
+    },function(){G.disabled=false;P.disabled=false;G.textContent='Activate';msg('No connection. Connect to the internet to activate (you only need to do this once).')});
+  }
+  if(urlKey){K.value=urlKey;go()}
+  else setTimeout(function(){try{K.focus({preventScroll:true})}catch(e){}},50);
 })();
 </script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -1299,7 +1326,8 @@ initTheme();showTab(G.tab);mgNew();tNew();wNew();chSetup();chDraw();if(cPhoneTur
     var sh='<svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.2em;height:1.2em;vertical-align:-.25em"><path d="M12 15V3.5M7.5 7.5L12 3l4.5 4.5M6 11H5v9h14v-9h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     var ill='<svg viewBox="0 0 120 64" role="img" aria-label="Share button, then Add to Home Screen" style="width:100%;max-width:170px;height:auto;display:block;margin:6px 0 10px"><rect x="2" y="6" width="50" height="52" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M27 40V18M20 25l7-7 7 7M18 32h-2v14h22V32h-2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M58 32h14M68 27l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="78" y="14" width="40" height="36" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="87" y="21" width="22" height="22" rx="5" fill="currentColor" opacity=".18" stroke="currentColor" stroke-width="2"/><path d="M98 25v14M91 32h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
     var ac=document.createElement('section');ac.className='card';ac.id='a2hs';ac.setAttribute('aria-label','Keep it on your phone');
-    ac.innerHTML='<h2>Keep it on your phone</h2>'+(ios?ill+'<p class="small" style="margin:0 0 8px">Tap <b>Share</b> '+sh+' then <b>&lsquo;Add to Home Screen&rsquo;</b>.</p><p class="small muted" style="margin:0 0 10px">On Android (Chrome)? Tap the <b>&#8942;</b> menu, then <b>Add to Home screen</b>.</p>'
+    var fresh=false;try{fresh=sessionStorage.getItem('pak-fresh')==='1';sessionStorage.removeItem('pak-fresh')}catch(e){}
+    ac.innerHTML='<h2>'+(fresh?'You are in! Keep it on your phone':'Keep it on your phone')+'</h2>'+(ios?ill+'<p class="small" style="margin:0 0 8px"><b>iPhone:</b> Share '+sh+' &rarr; <b>&lsquo;Add to Home Screen&rsquo;</b>.</p><p class="small muted" style="margin:0 0 10px">On Android (Chrome)? Tap the <b>&#8942;</b> menu, then <b>Add to Home screen</b>.</p>'
       :'<p class="small" style="margin:0 0 10px">On Android (Chrome): tap the <b>&#8942;</b> menu, then <b>Add to Home screen</b>. On iPhone (Safari): tap <b>Share</b> '+sh+' then <b>&lsquo;Add to Home Screen&rsquo;</b>.</p>')
       +'<button type="button" class="ghost" id="a2hsX">Got it</button>';
     h.parentNode.insertBefore(ac,h.nextSibling);
